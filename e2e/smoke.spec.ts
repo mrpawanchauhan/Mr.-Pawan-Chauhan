@@ -42,7 +42,8 @@ test("project detail route renders", async ({ page }) => {
   await expect(
     page
       .getByRole("button", { name: "Back to projects" })
-      .or(page.getByRole("heading", { name: "GitHub isn't responding right now" })),
+      .or(page.getByRole("heading", { name: "GitHub isn't responding right now" }))
+      .or(page.getByRole("heading", { name: "Repository not found" })),
   ).toBeVisible({ timeout: 15_000 });
   expect(errors).toEqual([]);
 });

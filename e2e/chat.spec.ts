@@ -62,9 +62,9 @@ test("Ask AI shows the server's error with a retry that recovers, and closes wit
     calls += 1;
     if (calls === 1) {
       return route.fulfill({
-        status: 503,
+        status: 429,
         headers: { "Content-Type": "text/plain" },
-        body: "The assistant isn't set up yet. Please email Achyuth instead.",
+        body: "Too many requests. Please wait a moment.",
       });
     }
     return answer(route, "You can email him or use the [Contact](section:contact) section.");
@@ -73,7 +73,7 @@ test("Ask AI shows the server's error with a retry that recovers, and closes wit
 
   await panel.getByRole("textbox", { name: /Ask about/ }).fill("How can I contact him?");
   await page.keyboard.press("Enter");
-  await expect(panel.getByRole("alert")).toContainText("isn't set up yet");
+  await expect(panel.getByRole("alert")).toContainText("Too many requests");
 
   await panel.getByRole("button", { name: /Try again/ }).click();
   await expect(panel.getByRole("alert")).toBeHidden();
