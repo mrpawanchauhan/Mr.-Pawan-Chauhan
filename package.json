@@ -31,7 +31,6 @@
     "@ai-sdk/react": "^4.0.183",
     "@neon/config": "^1.14.13",
     "@neon/env": "^2.1.16",
-    "@supabase/supabase-js": "^2.119.2",
     "ai": "^7.0.179",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.43.0",

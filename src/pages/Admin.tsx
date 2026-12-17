@@ -13,7 +13,6 @@ import {
   Lock,
   LogOut,
   Mail,
-  Megaphone,
   Plus,
   RotateCcw,
   Save,
@@ -38,10 +37,9 @@ import {
   type SiteContentState,
 } from "@/lib/siteContent";
 import type { VideoCategory } from "@/data/youtube";
-import { MetaLeadsTab } from "@/components/admin/MetaLeadsTab";
 
 type AuthView = "login" | "forgot-email" | "forgot-otp";
-type EditorTab = "youtube" | "instagram" | "leads";
+type EditorTab = "youtube" | "instagram";
 
 const ACCENT_PRESETS = [
   { label: "Instagram Sunset", value: "from-[#f58529] via-[#dd2a7b] to-[#8134af]" },
@@ -528,27 +526,23 @@ const Admin = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                {tab !== "leads" && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleResetDefaults}
-                      disabled={saving}
-                      className="inline-flex items-center gap-2 rounded-pill border border-snow/20 px-4 h-11 font-mono text-xs uppercase tracking-[0.08em] text-snow/75 hover:border-snow/60 hover:text-snow transition-colors"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                      Reset Defaults
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={saving}
-                      className="inline-flex items-center gap-2 rounded-pill bg-emerald-400 text-night px-6 h-11 font-body text-xs font-semibold uppercase tracking-[0.06em] hover:bg-emerald-300 transition-colors disabled:opacity-60"
-                    >
-                      <Save className="w-4 h-4" aria-hidden="true" />
-                      {saving ? "Saving..." : "Save & Apply"}
-                    </button>
-                  </>
-                )}
+                <button
+                  type="button"
+                  onClick={handleResetDefaults}
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 rounded-pill border border-snow/20 px-4 h-11 font-mono text-xs uppercase tracking-[0.08em] text-snow/75 hover:border-snow/60 hover:text-snow transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  Reset Defaults
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 rounded-pill bg-emerald-400 text-night px-6 h-11 font-body text-xs font-semibold uppercase tracking-[0.06em] hover:bg-emerald-300 transition-colors disabled:opacity-60"
+                >
+                  <Save className="w-4 h-4" aria-hidden="true" />
+                  {saving ? "Saving..." : "Save & Apply"}
+                </button>
               </div>
             </div>
 
@@ -600,25 +594,9 @@ const Admin = () => {
                 <Instagram className="w-4 h-4 text-[#dd2a7b]" aria-hidden="true" />
                 Instagram Section
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === "leads"}
-                onClick={() => setTab("leads")}
-                className={`inline-flex items-center gap-2 rounded-pill px-5 h-11 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
-                  tab === "leads"
-                    ? "bg-snow text-night font-semibold"
-                    : "border border-snow/15 bg-tile text-snow/75 hover:text-snow"
-                }`}
-              >
-                <Megaphone className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                Meta Leads
-              </button>
             </div>
 
-            {tab === "leads" ? (
-              <MetaLeadsTab />
-            ) : tab === "youtube" ? (
+            {tab === "youtube" ? (
               <div className="space-y-8">
                 {/* YouTube Channel Details & Metrics */}
                 <section className="rounded-2xl border border-snow/15 bg-tile p-6 space-y-5">

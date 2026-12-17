@@ -6,9 +6,6 @@
   "functions": {
     "api/chat.ts": {
       "maxDuration": 30
-    },
-    "api/meta-webhook.ts": {
-      "maxDuration": 15
     }
   },
   "rewrites": [
