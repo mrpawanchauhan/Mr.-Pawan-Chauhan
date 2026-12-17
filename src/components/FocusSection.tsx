@@ -117,29 +117,31 @@ const FocusSection = () => {
         {/* The panel that becomes the card */}
         <motion.div style={{ clipPath }} className="absolute inset-0 bg-night">
           <div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-between p-8 md:p-11 text-snow"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-between p-6 md:p-8 xl:p-10 text-snow"
             style={{ width: CARD_W, height: CARD_H }}
           >
-            <div>
+            <div className="shrink-0">
               <p className="flex items-center gap-2 font-mono text-[12px] md:text-[13px] uppercase tracking-[0.16em] text-emerald-400">
                 <span className="w-1 h-1 rounded-full bg-emerald-400" aria-hidden="true" />
                 What I believe
               </p>
-              <h2 className="mt-5 t-statement text-[3rem] md:text-[4.4rem]">I create work that moves people to act.</h2>
+              <h2 className="mt-3 md:mt-4 t-statement text-[clamp(2.2rem,min(4.6vw,5.6vh),4.1rem)] leading-[0.95]">
+                I create work that moves people to act.
+              </h2>
             </div>
             {/* The portrait, in the open space between the belief and the signature */}
-            <div className="relative flex-1 min-h-0 my-6 md:my-8 rounded-sm overflow-hidden" aria-hidden="true">
+            <div className="relative flex-1 min-h-[150px] my-3 md:my-5 rounded-sm overflow-hidden" aria-hidden="true">
               <Portrait
                 variant="belief"
-                className="absolute inset-0 w-full h-full object-cover object-[50%_22%] grayscale contrast-110"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_20%] grayscale contrast-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
             </div>
-            <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-              <p className="font-signature text-[2.6rem] md:text-[3.4rem] leading-none text-snow -mb-2 shrink-0">
+            <div className="shrink-0 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+              <p className="font-signature text-[2.4rem] md:text-[3rem] leading-none text-snow -mb-2 shrink-0">
                 {PROFILE.first}
               </p>
-              <p className="sm:text-right text-[14px] md:text-[15px] leading-[1.55] text-snow/85 sm:max-w-[230px]">
+              <p className="sm:text-right text-[13px] md:text-[14px] leading-[1.45] text-snow/85 sm:max-w-[235px]">
                 Great content earns attention, smart digital marketing turns it into demand, and honest consulting
                 builds lasting trust in real estate.
               </p>
