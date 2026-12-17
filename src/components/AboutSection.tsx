@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { FillText } from "./ui/FillText";
 import { DrawRule } from "./ui/DrawRule";
 import { PROFILE } from "@/data/profile";
+import { getExperienceYears } from "@/lib/elapsed";
 import ExperienceTimer from "./ui/ExperienceTimer";
 import ScrambleNumber from "./ui/ScrambleNumber";
 import { Smoke } from "./ui/Smoke";
@@ -17,8 +18,9 @@ import { reveal } from "@/lib/motion";
 import { clamp01 } from "@/lib/format";
 import { phase } from "@/lib/phase";
 
-const STATEMENT =
-  "I spend five years building complete growth engines—combining Meta & Google Ads lead generation, conversion-focused website design, and real estate consulting.";
+const EXPERIENCE_YEARS = getExperienceYears(PROFILE.careerStart);
+
+const STATEMENT = `I spent ${EXPERIENCE_YEARS}+ years building complete growth engines—combining Meta & Google Ads lead generation, conversion-focused website design, Fintech, and real estate consulting.`;
 
 const card = "spot relative rounded-lg border border-line bg-tile overflow-hidden";
 
@@ -42,7 +44,8 @@ const CounterFace = ({ timerRef }: { timerRef?: React.Ref<HTMLDivElement> }) => 
       <p className="t-heading text-3xl md:text-4xl">Impact first</p>
       <DrawRule center className="w-10 bg-snow/30 my-4" />
       <p className="t-body text-snow/70 text-[15px]">
-        Five years of Meta &amp; Google lead generation, website designing, and real estate consulting.
+        {EXPERIENCE_YEARS}+ years of Meta &amp; Google lead generation, website designing, Fintech, and real estate
+        consulting.
       </p>
     </div>
   </>
@@ -315,8 +318,8 @@ const AboutSection = () => {
                 {/* Founder card */}
                 <motion.div ref={setCard(0)} className={`${card} md:col-span-6 lg:col-span-5 p-6 md:p-8 flex flex-col`}>
                   <span className="flex items-center gap-2 t-figure text-xs text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Gurugram · 5+ Years
-                    Experience
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Gurugram ·{" "}
+                    {EXPERIENCE_YEARS}+ Years Experience
                   </span>
                   <h3 className="t-heading text-4xl md:text-5xl mt-6">From the creator</h3>
                   <span className="block w-10 h-px bg-line mt-5 mb-5" aria-hidden="true" />
@@ -423,7 +426,11 @@ const AboutSection = () => {
                 >
                   <p className="relative t-heading text-3xl md:text-4xl text-night">Years making an impact online</p>
                   <p className="relative t-wordmark leading-none text-[6rem] md:text-[7.5rem] mt-auto pt-8 text-night">
-                    <ScrambleNumber value="5" suffix="+" suffixClassName="text-emerald-500 plus-pulse" />
+                    <ScrambleNumber
+                      value={String(EXPERIENCE_YEARS)}
+                      suffix="+"
+                      suffixClassName="text-emerald-500 plus-pulse"
+                    />
                   </p>
                   <DrawRule className="w-10 relative bg-night/40 mt-4" />
                 </motion.div>
@@ -466,7 +473,7 @@ const AboutSection = () => {
                   <div className="mt-6 flex items-end justify-between gap-6 min-w-0">
                     <div className="min-w-0">
                       <p className="t-heading text-2xl md:text-3xl break-words">
-                        Meta &amp; Google Lead Gen · Web Design · Real Estate
+                        Meta &amp; Google Lead Gen · Web Design · Fintech &amp; Real Estate
                       </p>
                       <p className="t-body text-muted mt-1 line-clamp-2">
                         Performance ad funnels, conversion-ready websites, CRM automation, and Gurugram property

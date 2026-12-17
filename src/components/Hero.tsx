@@ -8,6 +8,7 @@ import { PROFILE } from "@/data/profile";
 
 const base = import.meta.env.BASE_URL;
 import ExperienceTimer from "./ui/ExperienceTimer";
+import { getExperienceYears } from "@/lib/elapsed";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -63,6 +64,7 @@ const BlurWords = ({
  * and fades as it leaves.
  */
 const Hero = () => {
+  const years = getExperienceYears(PROFILE.careerStart);
   const { isLoading } = useLoading();
   const reduceMotion = useReducedMotionConfig();
   const scrollTo = useSectionScroll();
@@ -240,7 +242,7 @@ const Hero = () => {
             start={1.4}
             step={0.03}
             className="text-base md:text-[17px] text-white/60 font-medium leading-[1.6]"
-            text="I specialize in *Meta* & *Google* Ads lead generation, high-converting *website* design, and content creation—five years of building measurable digital growth."
+            text={`I specialize in *Meta* & *Google* Ads lead generation, high-converting *website* design, and content creation—${years}+ years of building measurable digital growth.`}
           />
           <BlurWords
             show={show}
@@ -255,7 +257,7 @@ const Hero = () => {
             step={0.015}
             // The quieter lines step down from the first but still clear AA contrast for small text
             className="text-xs md:text-sm text-white/50 font-light leading-relaxed"
-            text="Alongside digital systems, I bring deep expertise in Gurugram *real* *estate* consulting—combining market insight with video property walkthroughs."
+            text="Backed by a *Fintech* background and deep expertise in Gurugram *real* *estate* consulting—combining market insight with video property walkthroughs."
           />
 
           <motion.div {...rise(2.2)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

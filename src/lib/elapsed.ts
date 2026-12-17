@@ -43,3 +43,12 @@ export const elapsedSince = (start: Date, now: Date): Elapsed => {
     seconds: Math.floor(diff / 1000) % 60,
   };
 };
+
+/**
+ * Calendar-year experience count on IST so the figure increments automatically every New Year (Jan 1).
+ */
+export const getExperienceYears = (start: Date, now: Date = new Date()): number => {
+  const n = new Date(now.getTime() + IST_MS);
+  const s = new Date(start.getTime() + IST_MS);
+  return Math.max(1, n.getUTCFullYear() - s.getUTCFullYear());
+};

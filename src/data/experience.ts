@@ -30,6 +30,7 @@ export const experiences: Experience[] = [
       "Lead Generation",
       "Website Design",
       "Landing Pages & CRO",
+      "Fintech Background",
       "CRM Webhooks",
       "Content Creation",
       "Gurugram Real Estate",
@@ -42,7 +43,7 @@ export const experiences: Experience[] = [
     platform: "Gurugram · Campaigns, Web Funnels & Real Estate",
     achievements: [
       "Built and scaled social media content calendars, campaign creatives, and responsive web landing experiences for growing brands and property verticals.",
-      "Executed full-funnel performance marketing, local SEO, Google Tag Manager tracking, and landing page optimization to turn online traffic into booked consultations.",
+      "Executed full-funnel performance marketing, Fintech campaign workflows, local SEO, Google Tag Manager tracking, and landing page optimization to turn online traffic into booked consultations.",
       "Guided homebuyers and investors through Gurugram micro-markets, pricing comparisons, developer track records, and walkthrough evaluations.",
       "Developed repeatable content hooks, script frameworks, and audience-retention editing workflows over five years of online growth.",
     ],

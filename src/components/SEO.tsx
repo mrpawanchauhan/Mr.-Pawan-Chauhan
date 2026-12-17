@@ -1,4 +1,6 @@
 import { Helmet } from "react-helmet-async";
+import { PROFILE } from "@/data/profile";
+import { getExperienceYears } from "@/lib/elapsed";
 
 interface SEOProps {
   title?: string;
@@ -8,13 +10,13 @@ interface SEOProps {
   type?: string;
 }
 
-const SITE_URL = "https://mr-pawan-chauhan.vercel.app/";
+const SITE_URL = "https://mrpawanchauhan.com/";
+const YEARS = getExperienceYears(PROFILE.careerStart);
 
-const DEFAULT_TITLE = "Pawan Chauhan | Meta & Google Lead Gen · Web Design · Real Estate";
-const DEFAULT_DESCRIPTION =
-  "Five years of expertise in Meta & Google Ads lead generation, high-converting website design, content creation, and Gurugram real estate consulting.";
+const DEFAULT_TITLE = "Mr. Pawan Chauhan | Ads & Performance Marketing Specialist · Lead Generation & Web Design";
+const DEFAULT_DESCRIPTION = `Mr. Pawan Chauhan is an Ads & Performance Marketing Specialist with ${YEARS}+ years of expertise in Meta & Google Ads lead generation, high-converting website design, Fintech, and Gurugram real estate consulting.`;
 const DEFAULT_KEYWORDS =
-  "Pawan Chauhan, Meta Ads Lead Generation, Google Ads Specialist, Website Designing, Conversion Landing Pages, Digital Marketing Strategist, Performance Marketing, CRM Lead Automation, Gurugram Real Estate Consultant, Content Creator";
+  "Mr Pawan Chauhan, Pawan Chauhan, Ads and Performance Marketing Specialist, Meta Ads Lead Generation, Google Ads Specialist, Business Lead Generation, Website Designing, Conversion Landing Pages, Fintech Marketing, Digital Marketing Strategist, CRM Lead Automation, Gurugram Real Estate Consultant";
 
 /**
  * Per-route meta. index.html carries the same tags marked data-rh, so Helmet replaces them

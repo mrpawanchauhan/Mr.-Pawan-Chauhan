@@ -1,6 +1,7 @@
 import { motion, useReducedMotionConfig, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { PROFILE } from "@/data/profile";
+import { getExperienceYears } from "@/lib/elapsed";
 import { clamp01 } from "@/lib/format";
 import { Portrait } from "./ui/Portrait";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -9,7 +10,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 const CARD_W = "min(520px, 86vw)";
 const CARD_H = "min(760px, 82vh)";
 
-const years = Math.floor((Date.now() - PROFILE.careerStart.getTime()) / (365.25 * 24 * 3600 * 1000));
+const years = getExperienceYears(PROFILE.careerStart);
 
 /** Real figures only, placed around the card: left column top-down, then right */
 const STATS = [

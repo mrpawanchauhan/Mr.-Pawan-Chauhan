@@ -3,7 +3,7 @@ export const PROFILE = {
   name: "Pawan Chauhan",
   first: "Pawan",
   last: "Chauhan",
-  title: "Lead Generation (Meta & Google) · Web Design · Real Estate",
+  title: "Ads & Performance Marketing · Web Design · Fintech & Real Estate",
   email: "rockpawanchauhan@gmail.com",
   /** Under public/, relative to BASE_URL */
   resume: "pawan-chauhan-resume.pdf",
@@ -16,9 +16,9 @@ export const PROFILE = {
   headline: ["Performance growth.", "Web design & real estate."],
   /** The hero line under the statement */
   tagline:
-    "I engineer high-converting websites, Meta & Google Ads lead generation systems, and content engines—five years of driving measurable growth across digital marketing and real estate.",
+    "Mr. Pawan Chauhan — Ads & Performance Marketing Specialist helping businesses generate qualified leads via Meta & Google Ads, conversion-focused websites, and Fintech & Real Estate growth systems.",
   intro:
-    "Over five years in Gurugram across performance marketing, website designing, content creation, and real estate consulting, I’ve specialized in connecting the full growth loop: scroll-stopping creatives, fast conversion-focused websites, precision Meta & Google Ads lead funnels, and automated CRM tracking that turns online attention into qualified inquiries.",
+    "With a background spanning Fintech, performance marketing, website designing, content creation, and Gurugram real estate consulting, I specialize in connecting the full business growth loop: scroll-stopping creatives, fast conversion-focused websites, precision Meta & Google Ads lead generation, and automated CRM tracking.",
   links: {
     instagram: "https://www.instagram.com/mrpawanchauhan/",
     youtube: "https://www.youtube.com/@mrpawanchauhan",

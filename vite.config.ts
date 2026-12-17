@@ -35,7 +35,7 @@ export default defineConfig(() => ({
     seoShell(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["images/favicon-64.webp", "apple-touch-icon.png"],
+      includeAssets: ["images/favicon-64.png", "apple-touch-icon.png"],
       // Install prompts fetch the manifest icons themselves; precaching them cost ~174 KB on every first visit
       includeManifestIcons: false,
       manifest: {
