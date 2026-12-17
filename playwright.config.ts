@@ -13,7 +13,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: `http://localhost:${PORT}/Portfolio/`,
+    baseURL: `http://localhost:${PORT}/`,
     serviceWorkers: "block",
     trace: "retain-on-failure",
   },
@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npx vite preview --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}/Portfolio/`,
+    url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

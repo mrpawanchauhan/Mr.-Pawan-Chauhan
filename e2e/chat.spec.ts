@@ -28,7 +28,7 @@ const answer = (route: Route, text: string) =>
 const openChat = async (page: Page) => {
   await page.goto("./");
   await expect(page.getByTestId("splash-screen")).toBeHidden({ timeout: 6_000 });
-  const launcher = page.getByRole("button", { name: "Ask AI about Achyuth" });
+  const launcher = page.getByRole("button", { name: "Ask AI about Pawan Chauhan" });
   await expect(launcher).toBeVisible();
   await launcher.click();
   const panel = page.getByRole("dialog", { name: /AI assistant/ });
@@ -38,7 +38,7 @@ const openChat = async (page: Page) => {
 
 test("Ask AI streams an answer whose links jump to the page", async ({ page }) => {
   await page.route("**/api/chat", (route) =>
-    answer(route, "Achyuth is a **Software Engineer**. See his [Experience](section:experience)."),
+    answer(route, "Pawan Chauhan is a **Lead Generation & Web Strategist**. See his [Experience](section:experience)."),
   );
   const { launcher, panel } = await openChat(page);
 
@@ -47,8 +47,8 @@ test("Ask AI streams an answer whose links jump to the page", async ({ page }) =
   await expect(suggestions).toHaveCount(5);
 
   await suggestions.first().click();
-  await expect(panel.getByText("Tell me about Achyuth.")).toBeVisible();
-  await expect(panel.getByText("Software Engineer", { exact: true })).toBeVisible();
+  await expect(panel.getByText("Tell me about Pawan Chauhan.")).toBeVisible();
+  await expect(panel.getByText("Lead Generation & Web Strategist", { exact: true })).toBeVisible();
   // An in-site link closes the panel and brings its section into view
   await panel.getByRole("link", { name: "Experience" }).click();
   await expect(panel).toBeHidden();
@@ -82,5 +82,5 @@ test("Ask AI shows the server's error with a retry that recovers, and closes wit
 
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
-  await expect(page.getByRole("button", { name: "Ask AI about Achyuth" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Ask AI about Pawan Chauhan" })).toBeFocused();
 });

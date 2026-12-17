@@ -15,7 +15,7 @@ test("home page renders the splash screen, then the site", async ({ page }) => {
   await expect(page.getByTestId("splash-screen")).toBeVisible();
   await expect(page.getByTestId("splash-screen")).toBeHidden({ timeout: 6_000 });
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Achyuth");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Pawan");
   await expect(page.locator("#app-shell-loader")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -27,11 +27,11 @@ test("work shows every project on the deck", async ({ page }) => {
 
   // Sections mount lazily as they near the viewport, so bring Work into view first
   await page.locator("#work").first().scrollIntoViewIfNeeded();
-  await expect(page.getByRole("heading", { name: "AegisAI" })).toBeAttached({ timeout: 15_000 });
-  await expect(page.locator("#case-card-tokenization")).toBeAttached();
-  // Eleven projects on six cards: related ones share a card
-  await expect(page.locator("#work ol > li")).toHaveCount(6);
-  await expect(page.locator("#work ol h3")).toHaveCount(11);
+  await expect(page.getByRole("heading", { name: "Meta & Google Lead Gen" })).toBeAttached({ timeout: 15_000 });
+  await expect(page.locator("#case-performance-marketing-funnels")).toBeAttached();
+  // Nine highlights on five cards: related ones share a card
+  await expect(page.locator("#work ol > li")).toHaveCount(5);
+  await expect(page.locator("#work ol h3")).toHaveCount(9);
   expect(errors).toEqual([]);
 });
 
