@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "npm run chat:knowledge",
-  "outputDirectory": "public",
+  "framework": "vite",
+  "buildCommand": "npm run chat:knowledge && npm run build",
+  "outputDirectory": "dist",
   "functions": {
     "api/chat.ts": {
       "maxDuration": 30
@@ -11,6 +11,12 @@
       "maxDuration": 15
     }
   },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

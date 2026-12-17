@@ -7,14 +7,14 @@ import { chatApi } from "./vite/chatApi.ts";
 import { adminApi } from "./vite/adminApi.ts";
 
 /**
- * The site is served under the /Portfolio/ base for builds and previews.
- * The dev server stays at the root for convenience.
+ * Default route is root "/" for Vercel and local dev.
+ * Override with VITE_BASE=/Portfolio/ if ever deploying to a GitHub Pages subpath.
  */
-const PAGES_BASE = "/Portfolio/";
+const DEFAULT_BASE = process.env.VITE_BASE || "/";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ command, isPreview }) => ({
-  base: command === "build" || isPreview ? PAGES_BASE : "/",
+export default defineConfig(() => ({
+  base: DEFAULT_BASE,
   server: {
     // This machine only: listening on every interface made macOS ask, on each start, whether
     // "node" may accept incoming connections. For a phone on the same Wi-Fi, run

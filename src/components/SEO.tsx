@@ -8,7 +8,7 @@ interface SEOProps {
   type?: string;
 }
 
-const SITE_URL = "https://pawanchauhan.github.io/Portfolio/";
+const SITE_URL = "https://mr-pawan-chauhan.vercel.app/";
 
 const DEFAULT_TITLE = "Pawan Chauhan | Meta & Google Lead Gen · Web Design · Real Estate";
 const DEFAULT_DESCRIPTION =
