@@ -1,109 +1,116 @@
 /** The person, as the site introduces them. Facts only; nothing here is invented. */
 export const PROFILE = {
-  name: "Achyuth KP",
-  first: "Achyuth",
-  last: "KP",
-  title: "Software Engineer",
-  email: "kpachyuthz@gmail.com",
+  name: "Pawan Chauhan",
+  first: "Pawan",
+  last: "Chauhan",
+  title: "Lead Generation (Meta & Google) · Web Design · Real Estate",
+  email: "rockpawanchauhan@gmail.com",
   /** Under public/, relative to BASE_URL */
-  resume: "achyuth-kp-resume.pdf",
-  resumeDownloadName: "achyuth-kp-resume.pdf",
-  city: "Bengaluru, India",
+  resume: "pawan-chauhan-resume.pdf",
+  resumeDownloadName: "pawan-chauhan-resume.pdf",
+  city: "Gurugram, India",
   timeZone: "Asia/Kolkata",
-  // Midnight in Bengaluru, not UTC: a bare date string would start the clock at 05:30 IST and on 25 July in the US
-  careerStart: new Date("2021-07-26T00:00:00+05:30"),
+  // Midnight in Gurugram (IST), not UTC
+  careerStart: new Date("2021-07-01T00:00:00+05:30"),
   /** The hero statement, two lines in Antonio */
-  headline: ["Reliable systems.", "Useful AI."],
+  headline: ["Performance growth.", "Web design & real estate."],
   /** The hero line under the statement */
   tagline:
-    "Five years of backend engineering on a regulated banking platform, now applied to AI products that ship, verify, and hold up in production.",
+    "I engineer high-converting websites, Meta & Google Ads lead generation systems, and content engines—five years of driving measurable growth across digital marketing and real estate.",
   intro:
-    "Five years building the card, payment, and authentication systems behind retail, corporate, and mobile banking for First Citizens Bank in Trinidad and Tobago and Barbados taught me what production actually demands: correctness, security, and observability. I now bring that discipline to AI: a production banking assistant that verifies who it's talking to, and an on-device AI banking app where the model never leaves the phone.",
+    "Over five years in Gurugram across performance marketing, website designing, content creation, and real estate consulting, I’ve specialized in connecting the full growth loop: scroll-stopping creatives, fast conversion-focused websites, precision Meta & Google Ads lead funnels, and automated CRM tracking that turns online attention into qualified inquiries.",
   links: {
-    github: "https://github.com/achyuthkp27",
-    linkedin: "https://www.linkedin.com/in/kpachyuth",
-    medium: "https://medium.com/@kpachyuthz",
-    instagram: "https://www.instagram.com/achyuth_kp/",
+    instagram: "https://www.instagram.com/mrpawanchauhan/",
+    youtube: "https://www.youtube.com/@mrpawanchauhan",
+    facebook: "https://www.facebook.com/iampawanchauhan",
+    linkedin: "https://www.linkedin.com/in/mrpawanchauhan",
   },
-  /** How I think: who I am and how I work, in five lines */
+  /** How I think: who I am and how I work */
   principles: [
     {
-      title: "Curious first, certain later.",
-      note: "I'd rather ask the obvious question than defend a wrong assumption. Most hard problems are misunderstandings in disguise.",
+      title: "Story first, noise never.",
+      note: "Attention is earned in the first three seconds. Every reel, ad, and property walkthrough starts with a clear hook and real value.",
     },
     {
-      title: "Correctness isn't negotiable.",
-      note: "Fast is good. Right is required. I don't ship what I can't stand behind.",
+      title: "Data guides the creative.",
+      note: "Creative intuition gets people to stop scrolling; watch time, CTR, and lead quality show what actually converts.",
     },
     {
-      title: "Build for the long run.",
-      note: "Trends pass. Fundamentals, taste, and reliability compound. I choose the thing that will still make sense in five years.",
+      title: "Trust compounds over time.",
+      note: "Whether scaling a digital brand or advising on a Gurugram home or investment, honest positioning wins in the long run.",
     },
   ],
   /** Closes the Experience list */
   education: {
     year: "2021",
-    title: "B.E. Computer Science & Engineering",
-    org: "Sri Siddhartha Institute of Technology",
+    title: "Digital Marketing, Content Strategy & Real Estate Advisory",
+    org: "Gurugram, India",
   },
 } as const;
 
 /** The public profiles, in the order the site lists them */
-export const SOCIALS = [
+export const SOCIALS: readonly { label: string; href: string; highlight?: boolean }[] = [
+  { label: "Instagram", href: PROFILE.links.instagram },
   { label: "LinkedIn", href: PROFILE.links.linkedin },
-  { label: "GitHub", href: PROFILE.links.github },
-  { label: "Medium", href: PROFILE.links.medium },
-] as const;
+  { label: "Facebook", href: PROFILE.links.facebook },
+  { label: "YouTube", href: PROFILE.links.youtube, highlight: true },
+];
 
-/** What I do: five services with the real stack behind each */
+/** What I do: five services across content creation, digital marketing, and real estate consulting */
 export const SERVICES: { title: string; blurb: string; stack: string[]; proof: { label: string; href: string }[] }[] = [
   {
-    title: "Backend systems",
+    title: "Content creation",
     blurb:
-      "Spring Boot services that move real money: APIs, domain rules, concurrency, and the failure handling around them.",
-    stack: ["Java 21", "Spring Boot", "Spring Data JPA", "JUnit", "Mockito"],
+      "Short-form reels, brand storytelling, founder videos, and visual campaigns crafted for reach, retention, and recall.",
+    stack: ["Reels & Shorts", "Scriptwriting", "Video Storytelling", "Personal Branding", "Creative Direction"],
     proof: [
-      { label: "Five years on a banking platform", href: "#experience" },
-      { label: "One API set for two countries", href: "#case-multi-region-apis" },
+      { label: "Short-form video & reels engine", href: "#case-short-form-video-growth" },
+      { label: "Property walkthrough video series", href: "#case-property-walkthrough-video-series" },
     ],
   },
   {
-    title: "Event-driven platforms",
-    blurb: "Kafka estates where one slow consumer never stalls a payment.",
-    stack: ["Apache Kafka", "NATS JetStream", "Redis", "PostgreSQL", "Circuit breakers", "Idempotency"],
+    title: "Digital marketing",
+    blurb:
+      "Full-funnel performance campaigns that turn impressions into qualified leads, inquiries, and consistent brand demand.",
+    stack: ["Meta Ads", "Google Ads", "SEO & Content", "Funnel Strategy", "Analytics & ROAS"],
     proof: [
-      { label: "30+ service estate on one bus", href: "#experience" },
-      { label: "Duplicate alerts fixed at the root", href: "#case-duplicate-alerts-race-condition" },
-      { label: "ELK and Kafka observability", href: "#case-elk-observability-rollout" },
+      { label: "Performance marketing & lead funnels", href: "#case-performance-marketing-funnels" },
+      { label: "High-intent local search capture", href: "#case-local-seo-search-capture" },
     ],
   },
   {
-    title: "Security and payments",
-    blurb:
-      "Issuer-side card tokenisation, virtual cards in Google Pay and Apple Pay, maker-checker approval, TOTP, and token security.",
-    stack: ["Spring Security", "OAuth2", "JWT / JWE / JWS", "TOTP", "Visa · Mastercard", "Google Pay · Apple Pay"],
+    title: "Social media growth",
+    blurb: "Editorial calendars, audience hooks, and multi-platform distribution built for steady organic momentum.",
+    stack: ["Instagram Growth", "YouTube Strategy", "LinkedIn Branding", "Community Building", "Trend Adaptation"],
     proof: [
-      { label: "Card on File network tokenisation", href: "#case-card-tokenization" },
-      { label: "First Google Pay launch in Trinidad and Tobago", href: "#case-virtual-cards-google-pay" },
-      { label: "TOTP with replay prevention", href: "#case-totp-authentication-system" },
+      { label: "Five years making an impact online", href: "#experience" },
+      { label: "Founder & creator brand positioning", href: "#case-personal-brand-storytelling" },
     ],
   },
   {
-    title: "Delivery and operations",
-    blurb: "Containerised, shipped often, and observable: Jenkins, Kubernetes, and the ELK stack.",
-    stack: ["AWS", "Docker", "Kubernetes", "Jenkins", "ELK · Prometheus · Grafana"],
-    proof: [{ label: "Every log, one search bar", href: "#case-elk-observability-rollout" }],
+    title: "Real estate consulting",
+    blurb:
+      "End-to-end property advisory, market comparison, and buyer guidance across residential and commercial projects in Gurugram.",
+    stack: [
+      "Gurugram Real Estate",
+      "Buyer Advisory",
+      "Investment Analysis",
+      "Site Walkthroughs",
+      "Project Positioning",
+    ],
+    proof: [
+      { label: "Buyer & investor property advisory", href: "#case-buyer-investment-advisory" },
+      { label: "Gurugram residential launch campaigns", href: "#case-gurugram-luxury-property-campaigns" },
+    ],
   },
   {
-    title: "AI, the next chapter",
+    title: "Real estate lead generation",
     blurb:
-      "The same production standards applied to models: assistants that check who is asking before they answer, and AI that runs on the device so the data stays there.",
-    stack: ["Spring AI", "Azure OpenAI", "LangChain4j", "On-device LLMs", "RAG", "Qwen"],
+      "Targeted digital campaigns and video property tours engineered to connect high-intent buyers with the right properties.",
+    stack: ["Property Campaigns", "Video Tours", "Lead Qualification", "Landing Funnels", "CRM Follow-up"],
     proof: [
-      { label: "LLM banking assistant in production", href: "#case-llm-banking-chatbot" },
-      { label: "AegisAI, GenAI platform for banking operations", href: "#case-aegis-ai" },
-      { label: "Kairo, offline-first AI bank", href: "#case-kairo-offline-ai-bank" },
-      { label: "VoxOs, voice agent for the Mac", href: "#case-voxos" },
+      { label: "Real estate lead qualification desk", href: "#case-channel-partner-digital-desk" },
+      { label: "Gurugram residential launch campaigns", href: "#case-gurugram-luxury-property-campaigns" },
     ],
   },
 ];

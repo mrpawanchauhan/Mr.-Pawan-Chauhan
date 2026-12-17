@@ -12,8 +12,9 @@ import { ArrowDown, Check, Copy } from "lucide-react";
 import { PROFILE, SOCIALS } from "@/data/profile";
 import { useLocalTime } from "@/hooks/useLocalTime";
 import { useSmoothScroll } from "@/context/smoothScroll";
-import { PillLink, PillButton } from "./ui/Pill";
+import { PillButton } from "./ui/Pill";
 import { ExternalLink, HoverArrow } from "./ui/ExternalLink";
+import { openContactModal } from "@/lib/contact";
 import { clamp01 } from "@/lib/format";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useWarpGrid } from "@/hooks/useWarpGrid";
@@ -53,7 +54,6 @@ const ContactSection = () => {
       // Clipboard blocked: the address stays on screen to read, and the mail link still works
     }
   };
-  const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Hello from your portfolio")}`;
 
   const { lenis } = useSmoothScroll();
   const jumpToEnd = () => {
@@ -161,13 +161,18 @@ const ContactSection = () => {
             className="absolute inset-x-0 top-1/2 mt-[6vh] md:mt-[10vh] flex flex-col items-center px-6 md:px-10 lg:px-12 text-center"
           >
             <p className="font-body text-[14px] md:text-[16px] font-medium uppercase leading-[1.55] tracking-[0.01em] text-muted max-w-2xl mx-auto">
-              Building something serious with backend systems, or the AI on top of them? Email gets the fastest
-              response, usually within a day.
+              Planning a content campaign, scaling digital marketing, or exploring Gurugram real estate? Email gets the
+              fastest response, usually within a day.
             </p>
             <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3">
-              <PillLink size="lg" href={mailto}>
+              <PillButton
+                size="lg"
+                onPointerEnter={() => void import("./ui/ContactDialog")}
+                onClick={() => openContactModal({ source: "contact-cta", topic: "General Inquiry" })}
+                aria-haspopup="dialog"
+              >
                 Contact me
-              </PillLink>
+              </PillButton>
               <PillButton tone="outline" size="lg" arrow={false} onClick={copy} aria-live="polite">
                 {copied ? (
                   <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
@@ -271,8 +276,12 @@ const Fact = ({
           <div
             className={`mt-2 flex flex-wrap gap-x-5 gap-y-1 t-heading text-[1.6rem] text-night ${fact.side === "left" ? "justify-end" : ""}`}
           >
-            {SOCIALS.map(({ label, href }) => (
-              <ExternalLink key={label} href={href} className="group inline-flex items-center gap-1">
+            {SOCIALS.map(({ label, href, highlight }) => (
+              <ExternalLink
+                key={label}
+                href={href}
+                className={`group inline-flex items-center gap-1 ${highlight ? "text-emerald-700 underline decoration-emerald-500 decoration-2 underline-offset-4" : ""}`}
+              >
                 {label}
                 <HoverArrow />
               </ExternalLink>

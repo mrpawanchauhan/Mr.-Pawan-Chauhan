@@ -11,8 +11,8 @@ import { FolderTop } from "./FolderTop";
 const storyOf = (study: Project) =>
   (
     [
-      ["Problem", study.problem],
-      ["Approach", study.solution],
+      ["Challenge", study.problem],
+      ["Strategy", study.solution],
       ["Outcome", study.outcome],
     ] as const
   ).filter(([, detail]) => detail);
@@ -22,7 +22,7 @@ const SourceLink = ({ href }: { href: string }) => (
     href={href}
     className="relative inline-flex items-center gap-1.5 rounded-pill bg-emerald-400 text-night px-3.5 py-1.5 text-[13px] font-medium hover:bg-emerald-300 transition-colors duration-fast before:absolute before:content-[''] before:-inset-y-[7px] before:inset-x-0"
   >
-    Source <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+    View <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
   </ExternalLink>
 );
 
@@ -62,7 +62,8 @@ export const WorkCard = ({
         <Icon className="w-6 h-6 md:w-7 md:h-7 text-emerald-300" strokeWidth={1.25} />
       </span>
       <p className="t-figure text-[13px] text-muted">
-        <span className="text-emerald-300">{pad2(index + 1)}</span> / {pad2(total)} · {study.category ?? "Backend"}
+        <span className="text-emerald-300">{pad2(index + 1)}</span> / {pad2(total)} ·{" "}
+        {study.category ?? "Content Creation"}
       </p>
       <h3
         className={`mt-3 pr-16 t-heading text-3xl leading-[1.02] break-words ${large ? "md:text-[3.4rem]" : "md:text-[2.6rem]"}`}
@@ -108,7 +109,7 @@ export const WorkCard = ({
                 onClick={() => onOpen(study)}
                 className={large ? "md:hidden" : ""}
               >
-                How it was built
+                How it worked
               </PillButton>
             )}
             {study.repo && <SourceLink href={study.repo} />}
@@ -140,7 +141,7 @@ export const WorkGroupCard = ({
   total: number;
   onOpen: (study: Project) => void;
 }) => {
-  const categories = [...new Set(group.map((study) => study.category ?? "Backend"))].join(" · ");
+  const categories = [...new Set(group.map((study) => study.category ?? "Content Creation"))].join(" · ");
   return (
     <article
       data-tilt
@@ -149,7 +150,7 @@ export const WorkGroupCard = ({
       <FolderTop />
       <p className="t-figure text-[13px] text-muted">
         <span className="text-emerald-300">{pad2(index + 1)}</span> / {pad2(total)} · {categories} · {group.length}{" "}
-        projects
+        highlights
       </p>
       <div className={`mt-6 flex-1 grid gap-7 lg:gap-0 ${COLUMNS[group.length] ?? ""}`}>
         {group.map((study, i) => {
@@ -178,7 +179,7 @@ export const WorkGroupCard = ({
               </p>
               {/* Two to a card leaves room for the problem as well; three show the outcome alone */}
               {storyOf(study)
-                .filter(([term]) => term === "Outcome" || (term === "Problem" && group.length === 2))
+                .filter(([term]) => term === "Outcome" || (term === "Challenge" && group.length === 2))
                 .map(([term, detail]) => (
                   <div key={term} className="hidden md:block mt-5">
                     <p className="t-figure text-[13px] uppercase tracking-[0.16em] text-emerald-300">{term}</p>
@@ -192,7 +193,7 @@ export const WorkGroupCard = ({
                 <div className="pt-5 flex flex-wrap items-center gap-3">
                   {storyOf(study).length > 0 && (
                     <PillButton tone="outline" size="sm" arrow={false} onClick={() => onOpen(study)}>
-                      How it was built
+                      How it worked
                     </PillButton>
                   )}
                   {study.repo && <SourceLink href={study.repo} />}
@@ -249,7 +250,7 @@ export const StoryDialog = ({ study, onClose }: { study: Project | null; onClose
       {study && (
         <div className="p-6 md:p-9">
           <div className="flex items-start justify-between gap-6">
-            <p className="t-figure text-[12px] text-muted">{study.category ?? "Backend"}</p>
+            <p className="t-figure text-[12px] text-muted">{study.category ?? "Content Creation"}</p>
             <button
               type="button"
               onClick={() => ref.current?.close()}

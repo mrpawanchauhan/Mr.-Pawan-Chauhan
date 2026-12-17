@@ -3,8 +3,8 @@ import { useReducedMotionConfig } from "framer-motion";
 
 /** What counts as something to click: the ring opens up over it */
 const CLICKABLE = "a[href], button, [role='button'], summary, label, select";
-/** Where the native cursor comes back: fields you type in */
-const TYPING = "input, textarea, [contenteditable='true']";
+/** Where the native cursor comes back: fields you type in, and top-layer modals */
+const TYPING = "input, textarea, [contenteditable='true'], dialog:modal";
 
 /** One step of easing toward a target, frame-rate independent */
 const ease = (have: number, want: number, rate: number, dt: number) =>

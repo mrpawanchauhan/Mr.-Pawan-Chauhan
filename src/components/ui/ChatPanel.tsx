@@ -18,6 +18,7 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { CHAT_API_URL, SUGGESTED_QUESTIONS } from "@/lib/chat";
+import { createLocalChatResponse } from "@/lib/localChatResponder";
 import { renderChatMarkdown, type ChatLink } from "@/lib/chatMarkdown";
 import { DUR, EASE } from "@/lib/motion";
 import { PROFILE } from "@/data/profile";
@@ -66,6 +67,19 @@ const ChatPanel = ({
       new DefaultChatTransport({
         api: CHAT_API_URL,
         prepareSendMessagesRequest: ({ messages }) => ({ body: { messages: messages.slice(-HISTORY) } }),
+        fetch: async (input, init) => {
+          try {
+            const response = await globalThis.fetch(input, init);
+            if (response.ok) return response;
+            if ([403, 404, 405, 500, 502, 503, 504].includes(response.status)) {
+              return createLocalChatResponse(init?.body, init?.signal ?? undefined);
+            }
+            return response;
+          } catch (err) {
+            if (err instanceof DOMException && err.name === "AbortError") throw err;
+            return createLocalChatResponse(init?.body, init?.signal ?? undefined);
+          }
+        },
       }),
     [],
   );
@@ -252,7 +266,7 @@ const ChatPanel = ({
             <header className="flex items-center gap-3 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 border-b border-chat-fg/10">
               <span className="relative shrink-0">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/chat-avatar.webp`}
+                  src={`${import.meta.env.BASE_URL}images/chat-avatar.png`}
                   alt=""
                   width={40}
                   height={40}

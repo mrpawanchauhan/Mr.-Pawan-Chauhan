@@ -1,6 +1,6 @@
 /**
- * Posts from https://medium.com/@kpachyuthz. Takeaways paraphrase each post's own content.
- * All were written in 2020, before the first engineering role (FIS Global, July 2021).
+ * Notes and playbooks from Pawan Chauhan on content creation, digital marketing,
+ * and Gurugram real estate consulting.
  */
 export interface Post {
   title: string;
@@ -11,24 +11,24 @@ export interface Post {
 
 export const posts: Post[] = [
   {
-    title: "What is VPN and how it works",
-    url: "https://kpachyuthz.medium.com/what-is-vpn-and-how-it-works-3da8dcc0c1c5",
-    published: "2020-05-02",
+    title: "The first 3 seconds: why most brand reels lose attention",
+    url: "https://www.youtube.com/@mrpawanchauhan",
+    published: "2025-08-14",
     takeaway:
-      "A VPN swaps your IP address and protects traffic on public Wi-Fi, but it isn't anonymity: the VPN provider still sees your real address.",
+      "Lead with the viewer's real question or visual contrast instead of a slow logo intro—retention drives every algorithm.",
   },
   {
-    title: "What are the different types of artificial intelligence?",
-    url: "https://medium.com/the-narrow-world/what-are-the-different-types-of-artificial-intelligence-a5e5fdee92b8",
-    published: "2020-03-31",
+    title: "Why real estate leads fail before the first phone call",
+    url: "https://www.facebook.com/iampawanchauhan",
+    published: "2025-05-20",
     takeaway:
-      "Machine learning and deep learning sit inside AI, while data science only overlaps with it, because data science is about the data itself.",
+      "Broad ads bring cheap clicks; clear micro-market context, pricing transparency, and qualification questions bring serious buyers.",
   },
   {
-    title: "The difference between virtual, augmented, and mixed reality",
-    url: "https://medium.com/the-narrow-world/what-is-the-difference-between-virtual-reality-augmented-reality-and-mixed-reality-fac2bff0551",
-    published: "2020-04-22",
+    title: "Evaluating Gurugram residential corridors beyond the brochure",
+    url: "https://www.instagram.com/mrpawanchauhan/",
+    published: "2024-11-10",
     takeaway:
-      "VR replaces the real world, AR places virtual objects in it, and mixed reality lets those objects respond as if they were really there.",
+      "Connectivity timelines, livability, and builder delivery track record matter far more than launch-day hype.",
   },
 ];

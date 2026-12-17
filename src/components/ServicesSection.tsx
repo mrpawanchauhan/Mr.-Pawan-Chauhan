@@ -1,6 +1,6 @@
 import { useEffect, useRef, type FocusEvent } from "react";
 import { useInView, useMotionValueEvent, useReducedMotionConfig, useScroll } from "framer-motion";
-import { ArrowUp, Boxes, Brain, Server, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
+import { ArrowUp, Building2, Camera, Megaphone, Target, TrendingUp, type LucideIcon } from "lucide-react";
 import { SERVICES } from "@/data/profile";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -11,8 +11,8 @@ import { onLayoutResize } from "@/lib/viewport";
 
 type Service = (typeof SERVICES)[number];
 
-/** One mark per service, in order: backend, event-driven, security, delivery, AI */
-const ICONS: LucideIcon[] = [Server, Workflow, ShieldCheck, Boxes, Brain];
+/** One mark per service, in order: content, marketing, social growth, real estate, lead generation */
+const ICONS: LucideIcon[] = [Camera, Megaphone, TrendingUp, Building2, Target];
 
 const EMERALD = "rgb(52 211 153)";
 const N = SERVICES.length;
@@ -22,14 +22,15 @@ const HANDOVER = 0.35;
 /** The section's own opening: the label, a title at the scale of the screen, and the line under it */
 const Intro = () => (
   <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 pt-24 lg:pt-32 pb-12 lg:pb-16">
-    <p className="t-label mb-10 lg:mb-14">What I build</p>
+    <p className="t-label mb-10 lg:mb-14">What I do</p>
     <h2 className="t-statement text-[clamp(2.6rem,6.6vw,7.5rem)] leading-[1.02] text-balance break-words">
-      From the first commit
+      From storytelling
       <br />
-      to production.
+      to conversion.
     </h2>
     <p className="mt-8 lg:mt-10 t-body text-snow/70 text-[18px] md:text-[21px] max-w-xl">
-      Five things I build, each <span className="text-snow">proven on a regulated banking platform</span>.
+      Five pillars across{" "}
+      <span className="text-snow">content creation, digital marketing, and real estate consulting</span>.
     </p>
   </div>
 );
@@ -51,7 +52,7 @@ const Proof = ({ service }: { service: Service }) => {
   if (service.proof.length === 0) return null;
   return (
     <>
-      <p className="mt-8 t-figure text-[13px] text-snow/70">Where it shipped</p>
+      <p className="mt-8 t-figure text-[13px] text-snow/70">Related highlights</p>
       <ul className="mt-1.5">
         {service.proof.map((p) => (
           <li key={p.href + p.label}>
@@ -292,7 +293,7 @@ const ServicesScene = () => {
         {/* What the service is, what it's built with, and where it shipped */}
         <div ref={panelBox} className="absolute">
           {SERVICES.map((s, i) => {
-            const Icon = ICONS[i] ?? Server;
+            const Icon = ICONS[i] ?? Camera;
             return (
               <div
                 key={s.title}
@@ -324,7 +325,7 @@ const ServicesScene = () => {
                   <p className="mt-5 t-body text-[19px] xl:text-[20px] leading-relaxed text-snow/80 max-w-xl">
                     {s.blurb}
                   </p>
-                  <p className="mt-7 t-figure text-[13px] text-snow/70">Stack</p>
+                  <p className="mt-7 t-figure text-[13px] text-snow/70">Capabilities</p>
                   <Pills items={s.stack} />
                   <Proof service={s} />
                 </div>
@@ -370,7 +371,7 @@ const ServiceRow = ({ service, index }: { service: Service; index: number }) => 
   const ref = useRef<HTMLLIElement>(null);
   // Active while the row crosses the middle band of the screen
   const active = useInView(ref, { margin: "-40% 0px -40% 0px" });
-  const Icon = ICONS[index] ?? Server;
+  const Icon = ICONS[index] ?? Camera;
   const last = index === SERVICES.length - 1;
 
   return (
@@ -408,7 +409,7 @@ const ServiceRow = ({ service, index }: { service: Service; index: number }) => 
         </div>
 
         <div className="lg:pt-3">
-          <p className="t-figure text-[13px] text-snow/70">Stack</p>
+          <p className="t-figure text-[13px] text-snow/70">Capabilities</p>
           <Pills items={service.stack} />
           <Proof service={service} />
         </div>

@@ -122,7 +122,7 @@ const Hero = () => {
         <div className="sticky top-0 h-screen overflow-hidden">
           {/* Phones and iPad portrait: the figure sits whole in the top of the screen, the copy below it.
               Wide screens: pinned to the right while the copy scrolls over it. */}
-          <div className="absolute top-0 right-0 z-[1] w-full h-[60svh] lg:h-auto lg:inset-y-0 lg:w-[64%]">
+          <div className="absolute top-0 right-0 z-[1] w-full h-[60svh] lg:h-auto lg:inset-y-0 lg:w-[64%] pt-[72px] lg:pt-0">
             {/* Phones: the frame cuts the sweater at the left edge, so that edge fades to the ground */}
             <div className="lg:hidden absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-night via-night/70 to-transparent pointer-events-none" />
             <motion.picture
@@ -142,10 +142,10 @@ const Hero = () => {
                     ref={photoRef}
                     onLoad={markReady}
                     onError={markReady}
-                    src={`${base}images/avatar-cutout.webp`}
+                    src={`${base}images/avatar-cutout.png`}
                     alt=""
-                    width={1672}
-                    height={941}
+                    width={2048}
+                    height={1142}
                     // React 18 only knows the lowercase attribute; the camelCase prop logs a warning
                     {...{ fetchpriority: "high" }}
                     className="w-full h-full object-cover object-[74%_18%] lg:object-[70%_top]"
@@ -159,8 +159,8 @@ const Hero = () => {
                   <motion.img
                     src={`${base}images/avatar-outline.svg`}
                     alt=""
-                    width={1672}
-                    height={941}
+                    width={2048}
+                    height={1142}
                     initial={{ opacity: 1 }}
                     animate={{ opacity: 0 }}
                     transition={{ duration: 1.8, ease: "easeInOut", delay: 3.4 }}
@@ -175,7 +175,7 @@ const Hero = () => {
           {!reduceMotion && show && photoReady && (
             <div className="absolute inset-0 z-[1]">
               <ParticlePortrait
-                src={`${base}images/avatar-cutout.webp`}
+                src={`${base}images/avatar-cutout.png`}
                 photo={photoEl}
                 progress={through}
                 dim={photoDim}
@@ -212,10 +212,10 @@ const Hero = () => {
           {...rise(0.4)}
           className="text-[12px] md:text-xs text-emerald-400 tracking-[0.2em] uppercase font-bold mb-6"
         >
-          {PROFILE.title} · Backend &amp; AI
+          {PROFILE.title}
         </motion.p>
 
-        <h1 className="font-body font-black tracking-tighter leading-[0.75] mb-12 flex flex-col text-[clamp(3.6rem,12vw,11rem)]">
+        <h1 className="font-body font-black tracking-tighter leading-[0.86] mb-12 flex flex-col text-[clamp(2.4rem,7.8vw,7.25rem)]">
           <motion.span
             {...rise(0.6, 90)}
             className="block font-serif italic font-normal tracking-[-0.01em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.45)]"
@@ -224,13 +224,13 @@ const Hero = () => {
           </motion.span>{" "}
           {/* The name arrives whole: one soft rise out of a blur, no per-letter tumble */}
           <motion.span
-            className="block -mt-2 md:-mt-6 pb-[0.26em] -mb-[0.14em]"
+            className="block -mt-1 md:-mt-3 pb-[0.26em] -mb-[0.14em] break-words"
             initial={reduceMotion ? false : { opacity: 0, y: 28, filter: "blur(12px)" }}
             // The filter is dropped once the blur has cleared: WebKit clips a filtered element's glyphs to its box
             animate={show ? { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } } : {}}
             transition={{ duration: 1.1, ease: OUT, delay: 0.75 }}
           >
-            {`${PROFILE.first}.`}
+            {`${PROFILE.name}.`}
           </motion.span>
         </h1>
 
@@ -240,14 +240,14 @@ const Hero = () => {
             start={1.4}
             step={0.03}
             className="text-base md:text-[17px] text-white/60 font-medium leading-[1.6]"
-            text="I build *reliable* backend systems and *useful* AI. Five years on a *regulated* banking platform taught me what production demands: correctness, security, and code that *holds* up."
+            text="I specialize in *Meta* & *Google* Ads lead generation, high-converting *website* design, and content creation—five years of building measurable digital growth."
           />
           <BlurWords
             show={show}
             start={1.7}
             step={0.022}
             className="text-xs md:text-sm text-white/55 font-light leading-relaxed"
-            text="I mainly work with Java, Spring Boot, Kafka, and Python, and today I own cards, payments, and an LLM assistant for a *banking* *platform*."
+            text="From responsive *landing* pages, Pixel & CAPI tracking, and automated CRM lead pipelines to Search and Paid Social funnels, I turn attention into *qualified* leads."
           />
           <BlurWords
             show={show}
@@ -255,7 +255,7 @@ const Hero = () => {
             step={0.015}
             // The quieter lines step down from the first but still clear AA contrast for small text
             className="text-xs md:text-sm text-white/50 font-light leading-relaxed"
-            text="On my own time I build AI that *verifies* who it's talking to, and an *on-device* banking assistant where the model never leaves the phone."
+            text="Alongside digital systems, I bring deep expertise in Gurugram *real* *estate* consulting—combining market insight with video property walkthroughs."
           />
 
           <motion.div {...rise(2.2)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

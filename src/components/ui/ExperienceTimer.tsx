@@ -43,14 +43,14 @@ const ExperienceTimer = ({ startDate, compact = false, inline = false }: Experie
     };
   }, []);
 
-  // Count calendar years, months and days on the Bengaluru calendar, the same for every visitor
+  // Count calendar years, months and days on the Gurugram (IST) calendar, the same for every visitor
   const { years, months, days, hours: hh, minutes: mm, seconds: ss } = elapsedSince(startDate, new Date());
   const readout = `${years}y ${months}m ${days}d · ${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
 
   if (inline) {
     return (
       <div ref={ref} className="text-[13px] lg:text-[12px] tracking-[0.4em] uppercase font-medium text-white/50">
-        In production for <span className="font-mono tracking-[0.08em] text-white/70">{readout}</span>
+        Making an impact for <span className="font-mono tracking-[0.08em] text-white/70">{readout}</span>
       </div>
     );
   }
@@ -62,7 +62,7 @@ const ExperienceTimer = ({ startDate, compact = false, inline = false }: Experie
         <p className="t-wordmark leading-none text-5xl md:text-6xl order-1">
           <ScrambleNumber value={String(years)} suffix="+" />
         </p>
-        <p className="t-caps text-muted text-[12px] md:text-[13px] mt-3 order-2">Years in engineering</p>
+        <p className="t-caps text-muted text-[12px] md:text-[13px] mt-3 order-2">Years creating &amp; consulting</p>
         <p className="t-figure text-[13px] text-emerald-300/80 mt-1.5 order-3" aria-hidden="true">
           {readout}
         </p>
@@ -75,7 +75,7 @@ const ExperienceTimer = ({ startDate, compact = false, inline = false }: Experie
       <p className="t-wordmark leading-none text-[6rem] md:text-[8rem]">
         <ScrambleNumber value={String(years)} suffix="+" />
       </p>
-      <p className="t-caps text-muted mt-6">Years building production systems</p>
+      <p className="t-caps text-muted mt-6">Years in content, digital marketing &amp; real estate</p>
       <p className="t-figure text-xs text-muted mt-2" aria-hidden="true">
         {readout}
       </p>

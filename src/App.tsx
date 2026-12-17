@@ -30,9 +30,10 @@ const Analytics =
 const ScrollProgress = lazy(() => import("@/components/ui/ScrollProgress"));
 const Cursor = lazy(() => import("@/components/ui/Cursor"));
 import { GlassEdge } from "@/components/ui/GlassEdge";
-const TerminalTrigger = lazy(() => import("@/components/TerminalTrigger"));
 // The "Ask AI" button; its panel and the AI SDK load on first open
 const ChatLauncher = lazy(() => import("@/components/ChatLauncher"));
+const ContactLauncher = lazy(() => import("@/components/ContactLauncher"));
+const Admin = lazy(() => import("./pages/Admin"));
 // Only the shortcut and open state load up front; the menu's panel (cmdk) is its own chunk
 import { CommandMenu } from "@/components/ui/CommandMenu";
 import { preloadCommandMenu } from "@/components/ui/loadCommandMenuPanel";
@@ -67,6 +68,14 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<RouteLoader />}>
+              <Admin />
+            </Suspense>
+          }
+        />
+        <Route
           path="*"
           element={
             <Suspense fallback={null}>
@@ -86,14 +95,7 @@ const AnimatedRoutes = () => {
 const KeyboardShortcuts = () => {
   const isMobile = useMobile();
   if (isMobile) return null;
-  return (
-    <>
-      <CommandMenu />
-      <Suspense fallback={null}>
-        <TerminalTrigger />
-      </Suspense>
-    </>
-  );
+  return <CommandMenu />;
 };
 
 /** Once the page has settled, fetch the quick menu's panel on idle so its first open is instant. */
@@ -204,6 +206,9 @@ const App = () => {
                   </Suspense>
                   <Suspense fallback={null}>
                     <ChatLauncher />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <ContactLauncher />
                   </Suspense>
                   <AnimatedRoutes />
                 </SmoothScroll>

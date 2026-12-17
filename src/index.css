@@ -983,3 +983,77 @@ html[data-motion="off"] .reveal .rv-u {
   --chat-bubble-fg: var(--night);
   color-scheme: dark;
 }
+
+/* Instagram section: gently rotating story ring and smooth topic marquee */
+@keyframes ig-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ig-ring-spin {
+  animation: ig-ring-spin 12s linear infinite;
+}
+
+@keyframes ig-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.ig-marquee {
+  animation: ig-marquee 28s linear infinite;
+}
+.ig-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-ring-spin,
+  .ig-marquee {
+    animation: none;
+  }
+}
+[data-motion="off"] .ig-ring-spin,
+[data-motion="off"] .ig-marquee {
+  animation: none;
+}
+
+/* Native <dialog> popup inquiry modal: contains scroll gestures, restores native cursor in top layer */
+dialog.contact-modal {
+  color-scheme: dark;
+}
+dialog.contact-modal:modal {
+  overscroll-behavior: contain;
+}
+dialog.contact-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(8px);
+}
+html.has-cursor dialog.contact-modal,
+html.has-cursor dialog.contact-modal * {
+  cursor: auto !important;
+}
+html.has-cursor dialog.contact-modal :is(a[href], button, [role="button"], select, label[for]) {
+  cursor: pointer !important;
+}
+html.has-cursor dialog.contact-modal :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+@keyframes contact-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+dialog.contact-modal[open] {
+  animation: contact-modal-in 0.25s var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.contact-modal[open] {
+    animation: none;
+  }
+}
+[data-motion="off"] dialog.contact-modal[open] {
+  animation: none;
+}

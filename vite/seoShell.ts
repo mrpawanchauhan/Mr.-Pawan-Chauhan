@@ -28,7 +28,7 @@ export function staticSiteHtml(): string {
     socials: SOCIALS,
     services: SERVICES,
     experiences,
-    work: [...WORK.banking, ...WORK.ai, WORK.spotlight].map(projectBySlug),
+    work: [...WORK.marketing, ...WORK.realEstate, WORK.spotlight].map(projectBySlug),
     posts,
   });
 }

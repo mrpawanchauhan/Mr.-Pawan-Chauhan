@@ -18,11 +18,12 @@ describe("chat knowledge", () => {
     expect(knowledge).toContain(PROFILE.links.linkedin);
     expect(knowledge).toContain(PROFILE.education.org);
     for (const job of experiences) expect(knowledge).toContain(job.company);
-    expect(knowledge).toContain("Above and Beyond Individual Award");
+    expect(knowledge).toContain("Real Estate");
   });
 
   it("lists every project the site shows, with the slug its links use", () => {
-    for (const slug of [...WORK.banking, ...WORK.ai, WORK.spotlight]) expect(knowledge).toContain(`slug: ${slug}`);
+    for (const slug of [...WORK.marketing, ...WORK.realEstate, WORK.spotlight])
+      expect(knowledge).toContain(`slug: ${slug}`);
   });
 
   it("says plainly what the portfolio doesn't have, so the assistant won't make it up", () => {

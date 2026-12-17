@@ -1,4 +1,4 @@
-const GITHUB_USERNAME = "achyuthkp27";
+const GITHUB_USERNAME = "pawanchauhan";
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export interface GitHubRepo {
@@ -65,24 +65,12 @@ export const resetSnapshotForTests = () => {
   snapshotPromise = null;
 };
 
-/** Repos the owner wants first, in this order, ahead of the rest by last update. */
-export const FEATURED_REPOS = ["VoxOs", "spring-ai-langchain4j", "kairo-offline-ai-bank", "forge-fit"];
+/** Featured items first in their given order, then everything else as GitHub returned it, hidden ones dropped. */
+export const FEATURED_REPOS: string[] = [];
 /**
- * Repos that never show, lowercase: the profile README repo, and college-era projects that
- * don't reflect the work today. They stay on GitHub; the site just doesn't list them.
+ * Repos that never show, lowercase: the profile README repo or older experiments.
  */
-export const HIDDEN_REPOS = new Set([
-  "achyuthkp27",
-  "tableau",
-  "covid19-data-analysis",
-  "hotel-management-system",
-  "walltrendz",
-  "rebc",
-  "tekspy",
-  "jarvis",
-  "oldportfolio",
-  "ryver_technologies",
-]);
+export const HIDDEN_REPOS = new Set(["pawanchauhan"]);
 
 /** Featured first in their given order, then everything else as GitHub returned it, hidden ones dropped. */
 export function arrangeRepositories(repos: GitHubRepo[]): GitHubRepo[] {

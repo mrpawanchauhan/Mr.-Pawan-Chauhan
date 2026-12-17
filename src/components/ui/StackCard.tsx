@@ -237,7 +237,7 @@ export const StackTags = ({ items }: { items: readonly string[] }) => (
 
 /** The short header the stacked sections open with: label, big two-line title, and a line on the right */
 export const StackIntro = ({ label, title, children }: { label: string; title: ReactNode; children: ReactNode }) => (
-  <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 pt-24 lg:pt-32 pb-16 lg:pb-20">
+  <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 pt-16 md:pt-24 lg:pt-32 pb-10 md:pb-16 lg:pb-20">
     <p className="t-label mb-10 lg:mb-14">{label}</p>
     {/* The title set large, each line whole on wide screens, with room between lines for the
         comma's tail; the note follows under it from the same edge */}

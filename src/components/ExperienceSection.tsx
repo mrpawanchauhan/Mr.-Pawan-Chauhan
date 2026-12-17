@@ -23,11 +23,11 @@ const StaticHeader = () => (
       <h2 className="t-statement text-5xl md:text-7xl lg:text-[5.5rem]">
         Five years,
         <br />
-        one platform.
+        making an impact.
       </h2>
       <p className="t-body text-snow/60 text-[17px] md:text-[19px] max-w-md lg:justify-self-end">
-        Hired at FIS Global, recognised with an individual award, promoted to Senior Software Engineer, then{" "}
-        <span className="text-snow">moved with the same platform and team to Cognizant</span>.
+        Creating engaging content, scaling digital marketing campaigns, and{" "}
+        <span className="text-snow">advising buyers across Gurugram real estate</span>.
       </p>
     </div>
   </div>
@@ -223,7 +223,7 @@ const ExperienceSection = () => {
                         </div>
                       )}
                       <p className="mt-10 lg:mt-14 t-figure text-[13px] uppercase tracking-[0.16em] text-muted">
-                        Stack
+                        Focus &amp; Tools
                       </p>
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {exp.technologies.map((t) => (
@@ -249,7 +249,7 @@ const ExperienceSection = () => {
                   />
                   <p className="t-figure text-[13px] text-muted">{PROFILE.education.year}</p>
                   <h3 className="mt-4 t-heading text-[2.75rem] md:text-6xl lg:text-[4.25rem] xl:text-[5.25rem] leading-[0.95]">
-                    Education
+                    Foundation
                   </h3>
                 </div>
                 <div className="flex items-start gap-4 lg:pt-10 border-t border-line pt-6">

@@ -7,8 +7,8 @@ import { PROFILE } from "@/data/profile";
 const FIGURE_COUNT = 28;
 const base = import.meta.env.BASE_URL;
 const FIGURES = Array.from({ length: FIGURE_COUNT }, (_, i) => `${base}images/crowd/peep-${pad2(i + 1)}.svg`);
-/** Me, standing still in the middle: my own ink portrait, cut out of its background (511 × 1492) */
-const ME = `${base}images/crowd/me-standing.webp`;
+/** Me, standing still in the middle: my own ink portrait, cut out of its background (1225 × 3584) */
+const ME = `${base}images/crowd/me-standing.png`;
 /** The drawings face right; anyone walking left is mirrored so nobody walks backwards */
 const FACING = 1;
 /** The SVGs are 850 × 1200 */
@@ -314,7 +314,7 @@ export const Crowd = ({ motionOff }: { motionOff: boolean }) => {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[78%] aspect-[511/1492] max-w-none pointer-events-none"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[78%] aspect-[1225/3584] max-w-none pointer-events-none"
       />
       <canvas ref={front} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
     </button>

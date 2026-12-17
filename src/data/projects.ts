@@ -1,18 +1,23 @@
 import {
-  Server,
-  CreditCard,
-  BellOff,
+  Building2,
+  Camera,
+  Compass,
   Globe,
-  Database,
-  HardDrive,
-  ShieldCheck,
-  Bot,
-  Mic,
-  Smartphone,
+  Megaphone,
+  Search,
+  Sparkles,
+  Target,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 
-export type ProjectCategory = "Backend" | "Infrastructure" | "Full-stack" | "DevOps" | "AI";
+export type ProjectCategory =
+  | "Content Creation"
+  | "Digital Marketing"
+  | "Web Design"
+  | "Real Estate"
+  | "Brand Growth"
+  | "Lead Generation";
 
 export interface Project {
   slug: string; // URL friendly identifier
@@ -20,210 +25,170 @@ export interface Project {
   cardTitle?: string; // The shorter title the Work card shows; falls back to title
   description: string;
   category?: ProjectCategory;
-  /** Problem, approach and outcome: left out where there is nothing specific and true to say */
+  /** Challenge, strategy and outcome */
   problem?: string;
   solution?: string;
   outcome?: string;
   tags: string[];
   featured?: boolean;
   icon: LucideIcon;
-  /** Own-time, open-source work: its repository */
+  /** External case/post link if available */
   repo?: string;
-  /** A line under the headline for own-time work */
+  /** A line under the headline for independent work */
   origin?: string;
 }
 
-// Professional case studies from banking platform work (client details generalized).
 export const projects: Project[] = [
   {
-    slug: "corporate-banking-microservices",
-    title: "Retail, Mobile & Corporate Banking",
+    slug: "short-form-video-growth",
+    title: "Short-Form Content & Reels Engine",
+    cardTitle: "Short-Form Reels Engine",
     description:
-      "Spring Boot services in a 30+ microservice estate powering Retail Internet Banking, Corporate Internet Banking, and Mobile Banking for retail customers and hundreds of corporate clients.",
-    category: "Backend",
+      "Story-led reels and short-form video frameworks designed to earn attention in the first three seconds and build consistent organic reach.",
+    category: "Content Creation",
     problem:
-      "Corporate clients needed new banking modules on a platform serving hundreds of organizations, under strict compliance requirements",
+      "Audiences scroll past generic promotional posts within seconds, leaving brands with low reach and weak recall",
     solution:
-      "Designed and delivered three major corporate banking modules: REST APIs, Kafka event flows, and PostgreSQL persistence",
-    outcome: "Modules shipped to production and in daily use by corporate banking customers",
-    tags: ["Spring Boot", "Kafka", "PostgreSQL", "Redis", "Microservices"],
-    icon: Server,
+      "Built repeatable hook-story-payoff scripts, crisp pacing, and visual storytelling formats tailored for Instagram and YouTube Shorts",
+    outcome: "Consistent organic discovery and higher engagement across ongoing brand and creator series",
+    tags: ["Reels & Shorts", "Scriptwriting", "Visual Hooks", "Storytelling", "Organic Growth"],
+    icon: Camera,
     featured: true,
+    origin: "Content Creation · Organic Reach",
   },
   {
-    slug: "maker-checker-authorization",
-    title: "Maker-Checker Authorization Framework",
-    description: "Dual-approval controls on financial transactions in Corporate Internet Banking.",
-    category: "Backend",
-    problem: "Financial transactions needed a second person to approve them before they went through",
-    solution: "Built a reusable maker-checker framework applied across corporate banking transaction flows",
-    outcome: "No financial transaction in Corporate Internet Banking goes through on one person's approval",
-    tags: ["Spring Boot", "Spring Security", "Maker-checker", "Audit"],
-    icon: ShieldCheck,
-    featured: true,
-  },
-  {
-    slug: "totp-authentication-system",
-    title: "TOTP Authentication & Push Approval",
+    slug: "gurugram-luxury-property-campaigns",
+    title: "Gurugram Residential Launch Campaigns",
+    cardTitle: "Gurugram Property Launches",
     description:
-      "RFC 6238-compliant TOTP with AES-256-GCM secret storage, QR enrollment, and Redis-backed replay prevention.",
-    category: "Backend",
-    problem: "Customers needed strong multi-factor authentication for logins and high-value transactions",
-    solution: "Implemented TOTP end to end plus push-notification approval from registered devices",
-    outcome: "MFA live across banking channels; replay attacks structurally prevented",
-    tags: ["Java", "Redis", "AES-256-GCM", "TOTP", "Security"],
-    icon: ShieldCheck,
-    featured: true,
-  },
-  {
-    slug: "card-tokenization",
-    title: "Card on File Network Tokenization",
-    description:
-      "Issuer-side Visa and Mastercard network tokenization, built as primary owner and taken to production in 3 months.",
-    category: "Backend",
+      "End-to-end digital positioning and buyer outreach for residential projects across key Gurugram corridors.",
+    category: "Real Estate",
     problem:
-      "Merchants and wallets need network tokens in place of real card numbers, and the issuing bank has to answer the networks' provisioning and lifecycle calls",
+      "Prospective property buyers are flooded with generic listings and struggle to tell credible projects apart",
     solution:
-      "Designed and built the issuer-side services that handle Visa and Mastercard provisioning and token lifecycle calls, secured with JWT, JWE, and JWS",
-    outcome: "Live in production for both networks, 3 months from start",
-    tags: ["Java", "Spring Boot", "Network tokenization", "Visa", "Mastercard", "JWE/JWS"],
-    icon: HardDrive,
+      "Paired clear location-first video explainers with targeted Meta and search funnels to educate buyers before they book a site visit",
+    outcome: "Better-informed property inquiries and higher-intent buyer conversations",
+    tags: ["Gurugram Real Estate", "Meta Ads", "Video Explainers", "Project Positioning"],
+    icon: Building2,
     featured: true,
+    origin: "Real Estate Consulting · Digital Campaigns",
   },
   {
-    slug: "virtual-cards-google-pay",
-    title: "Virtual Cards and Google Pay, the first launch in Trinidad and Tobago",
-    cardTitle: "Virtual Cards and Google Pay",
+    slug: "performance-marketing-funnels",
+    title: "Meta & Google Ads Lead Generation",
+    cardTitle: "Meta & Google Lead Gen",
     description:
-      "In-app virtual cards with secure card number and CVV reveal and wallet provisioning, which powered the first Google Pay launch in Trinidad and Tobago.",
-    category: "Backend",
-    problem: "Customers wanted a card they could use the moment they asked for it, on the phone and in Google Pay",
+      "Full-funnel Meta Ads (Instant Forms, Pixel & Conversions API) and Google Search / Performance Max campaigns built for high-intent lead generation.",
+    category: "Lead Generation",
+    problem:
+      "Broad ad targeting and weak tracking burn budgets on low-intent clicks that never convert into real inquiries",
     solution:
-      "As primary backend owner, built virtual card issuance, secure card number and CVV reveal, and wallet provisioning in 3 months, inside a 6-month program with the UI and vendor teams",
-    outcome:
-      "Powered the bank's Google Pay launch, the first in Trinidad and Tobago. Apple Pay provisioning is now in rollout",
-    tags: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Google Pay", "Apple Pay"],
-    icon: CreditCard,
+      "Architected audience segmentation, custom Meta Pixel + CAPI events, Google Search intent capture, and A/B tested ad creatives with UTM attribution",
+    outcome: "Lower cost-per-qualified-lead and consistent inquiry-to-consultation conversion",
+    tags: ["Meta Ads", "Google Ads", "Pixel & CAPI", "Lead Generation", "ROAS"],
+    icon: Megaphone,
     featured: true,
   },
   {
-    slug: "duplicate-alerts-race-condition",
-    title: "Duplicate Alerts, Fixed at the Root",
+    slug: "web-design-conversion-pages",
+    title: "Website Designing & Conversion Landing Pages",
+    cardTitle: "Website Design & Funnels",
     description:
-      "A race condition sent customers the same SMS, email, and push alert more than once. Fixed with locking, claim-and-deliver, and idempotent sends.",
-    category: "Backend",
-    problem:
-      "Several scheduler instances picked up the same pending alerts, so Infobip delivered duplicates. The bank paid for every extra message, and customers reported double debits that never happened",
+      "Fast, mobile-first websites and high-converting landing pages engineered with clear UX, SEO structure, and direct CRM / WhatsApp lead capture.",
+    category: "Web Design",
+    problem: "Slow, generic websites leak paid ad traffic before visitors understand the offer or submit an inquiry",
     solution:
-      "Added scheduler locking, row-level locks when fetching alerts, claim-and-deliver status updates, and idempotent sends, so each alert is claimed by one worker and sent once",
-    outcome: "Duplicate vendor charges and false double-debit reports stopped",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "Distributed locking", "Idempotency", "Infobip"],
-    icon: BellOff,
-    featured: true,
-  },
-  {
-    slug: "multi-region-apis",
-    title: "One API, Two Countries",
-    description: "A single set of APIs serving Trinidad and Tobago and Barbados, each region on its own database.",
-    category: "Backend",
-    problem:
-      "The bank runs in two countries with separate data, and duplicating every API per region doubles the work and the drift",
-    solution: "Resolved the region from the access token and routed each request to that region's database",
-    outcome: "One codebase and one set of contracts for both countries",
-    tags: ["Spring Boot", "Spring Security", "OAuth2", "PostgreSQL", "Multi-region"],
+      "Designed and built responsive React & modern web interfaces with persuasive copy hierarchy, speed optimization, and integrated lead forms",
+    outcome: "Higher landing page conversion rates and stronger trust from first click to inquiry",
+    tags: ["Website Design", "Landing Pages", "UI/UX", "CRO", "Responsive Web"],
     icon: Globe,
-  },
-  {
-    slug: "llm-banking-chatbot",
-    title: "LLM Banking Assistant",
-    description:
-      "A production banking assistant on Spring AI and Azure OpenAI that answers customer FAQs and checks who it is talking to before it touches an account.",
-    category: "AI",
-    problem: "Routine questions, account lookups, and password resets took up support agents' time",
-    solution:
-      "Designed and launched an assistant that answers FAQs and handles account lookup and identity validation before password resets",
-    outcome: "In production, resolving routine requests without a support agent",
-    tags: ["Spring AI", "Azure OpenAI", "LangChain4j", "Java", "LLM"],
-    icon: Bot,
-  },
-  {
-    slug: "elk-observability-rollout",
-    title: "ELK + Kafka Observability",
-    description: "Centralized logging and cross-service search for a 30+ service estate.",
-    category: "Infrastructure",
-    problem: "Production triage meant grepping scattered logs across on-prem services",
-    solution:
-      "Set up the ELK Stack with Kafka as the log transport, so every service's logs land in one searchable place",
-    outcome: "Production issues are traced from one search across all services",
-    tags: ["Elasticsearch", "Logstash", "Kibana", "Kafka"],
-    icon: Database,
-  },
-  {
-    slug: "aegis-ai",
-    title: "AegisAI, a GenAI platform for banking operations",
-    cardTitle: "AegisAI",
-    description:
-      "A multi-tenant GenAI platform on Spring AI: a compliance copilot that answers only from internal documents with citations, dispute agents with human approval, an OAuth2-secured MCP server, and guardrails on every model call.",
-    category: "AI",
-    problem: "Bank staff can't paste policies and statements into a model that may invent answers or leak them",
-    solution:
-      "Built a copilot that cites its sources, Kafka-triggered agents that draft dispute resolutions for a human to approve, and a guardrail pipeline for PII, prompt injection, and output validation",
-    outcome: "Open source; a sovereign mode runs fully local with zero data egress",
-    tags: ["Spring AI", "MCP", "Agents", "RAG", "pgvector", "Guardrails"],
-    icon: ShieldCheck,
     featured: true,
-    repo: "https://github.com/achyuthkp27/spring-ai-langchain4j",
-    origin: "Own time · open source",
   },
   {
-    slug: "voxos",
-    title: "VoxOs, a voice agent for the Mac",
-    cardTitle: "VoxOs",
+    slug: "buyer-investment-advisory",
+    title: "Buyer & Investor Real Estate Advisory",
+    cardTitle: "Buyer & Investor Advisory",
     description:
-      "A macOS menu-bar app in Swift that turns speech into text and actions: dictation into any field, shell commands, and app control, all transcribed on the Mac. macOS 14.4 and up, GPL-3.0.",
-    category: "AI",
-    problem: "Dictation on the Mac stops at text; turning speech into actions meant leaving the keyboard for the mouse",
+      "Transparent consulting for homebuyers and investors evaluating residential and commercial properties in Gurugram.",
+    category: "Real Estate",
+    problem:
+      "First-time buyers and investors face fragmented pricing info, unclear timelines, and high-pressure sales pitches",
     solution:
-      "Built a menu-bar agent in Swift that transcribes on-device and maps phrases to shell commands, app focus, and dictation into the active cursor",
-    outcome: "Open source under GPL-3.0 and in daily use; audio never leaves the machine",
-    tags: ["Swift", "macOS", "On-device speech", "Agents"],
-    icon: Mic,
+      "Provided structured micro-market comparisons, connectivity and livability breakdowns, and guided site evaluations",
+    outcome: "Confident property shortlisting backed by practical market context",
+    tags: ["Buyer Advisory", "Market Comparison", "Gurugram", "Site Visits", "Investment"],
+    icon: Compass,
     featured: true,
-    repo: "https://github.com/achyuthkp27/VoxOs",
-    origin: "Own time · open source · GPL-3.0",
   },
   {
-    slug: "kairo-offline-ai-bank",
-    title: "Kairo, an offline-first AI bank",
-    cardTitle: "Kairo",
+    slug: "property-walkthrough-video-series",
+    title: "Video Property Tours & Walkthroughs",
+    cardTitle: "Video Property Walkthroughs",
     description:
-      "A mobile banking app whose assistant runs on the phone. Qwen answers questions about your accounts, finds transactions by meaning, flags odd charges, and plans bills, with nothing sent to a server.",
-    category: "AI",
-    problem: "Banking assistants send transaction history to a cloud model; the privacy cost is the whole ledger",
+      "On-location video tours that show real floor plans, surroundings, and neighborhood context before buyers ever visit in person.",
+    category: "Content Creation",
+    problem: "Static brochures rarely answer what a neighborhood, approach road, or layout actually feels like",
     solution:
-      "Ran a small LLM on the phone with local vector search over transactions, so coaching, anomaly detection, and planning work with no network at all",
-    outcome: "Open source; every feature works in airplane mode",
-    tags: ["React Native", "Qwen", "On-device LLM", "Vector search", "SQLite"],
-    icon: Smartphone,
+      "Produced concise, candid property walkthroughs answering buyer questions around layout, sunlight, access, and nearby infrastructure",
+    outcome: "Pre-qualified buyers arriving at site visits already familiar with the property",
+    tags: ["Property Tours", "Video Production", "Storytelling", "Buyer Trust"],
+    icon: Sparkles,
     featured: true,
-    repo: "https://github.com/achyuthkp27/kairo-offline-ai-bank",
-    origin: "Own time · open source",
+  },
+  {
+    slug: "personal-brand-storytelling",
+    title: "Creator & Brand Positioning",
+    cardTitle: "Creator & Brand Growth",
+    description:
+      "Cohesive visual identity, voice, and content pillars that turn expertise into recognizable online authority.",
+    category: "Brand Growth",
+    problem: "Inconsistent messaging across Instagram, LinkedIn, and YouTube dilutes trust and slows audience growth",
+    solution: "Defined clear content pillars, repeatable formats, and cross-platform repurposing workflows",
+    outcome: "Unified brand voice and steady community growth across social channels",
+    tags: ["Personal Branding", "Content Pillars", "LinkedIn", "Instagram"],
+    icon: TrendingUp,
+    featured: true,
+  },
+  {
+    slug: "local-seo-search-capture",
+    title: "High-Intent Search & Local SEO",
+    description:
+      "Capturing active demand through search-optimized content, local listings, and intent-driven landing experiences.",
+    category: "Digital Marketing",
+    problem: "Relying solely on paid ads stops inquiries the moment campaigns pause",
+    solution: "Built search-friendly guides, location pages, and content assets tailored to high-intent local queries",
+    outcome: "Compound organic visibility alongside paid acquisition",
+    tags: ["SEO", "Search Intent", "Content Strategy", "Local Growth"],
+    icon: Search,
+  },
+  {
+    slug: "channel-partner-digital-desk",
+    title: "Real Estate Lead Qualification Desk",
+    cardTitle: "Lead Qualification Funnel",
+    description:
+      "A digital inquiry-to-visit workflow combining targeted ads, automated context gathering, and timely follow-up.",
+    category: "Lead Generation",
+    problem:
+      "Unfiltered real estate leads waste hours of follow-up time when budget, timeline, and preference aren't captured early",
+    solution:
+      "Designed multi-step qualification forms and structured WhatsApp follow-up flows before scheduling consultations",
+    outcome: "Higher quality site-visit bookings and faster response times",
+    tags: ["Lead Generation", "WhatsApp CRM", "Qualification", "Conversion"],
+    icon: Target,
   },
 ];
 
-/** What the Work section shows, by slug: the banking systems first, then applied AI as one card, then VoxOs */
+/** What the Work section shows, by slug: content & marketing first, then real estate & lead generation, then spotlight */
 export const WORK = {
-  banking: [
-    "card-tokenization",
-    "virtual-cards-google-pay",
-    "duplicate-alerts-race-condition",
-    "multi-region-apis",
-    "corporate-banking-microservices",
-    "totp-authentication-system",
-    "elk-observability-rollout",
+  marketing: [
+    "performance-marketing-funnels",
+    "web-design-conversion-pages",
+    "personal-brand-storytelling",
+    "local-seo-search-capture",
+    "channel-partner-digital-desk",
   ],
-  ai: ["llm-banking-chatbot", "aegis-ai", "kairo-offline-ai-bank"],
-  spotlight: "voxos",
+  realEstate: ["gurugram-luxury-property-campaigns", "buyer-investment-advisory", "property-walkthrough-video-series"],
+  spotlight: "short-form-video-growth",
 } as const;
 
 export const projectBySlug = (slug: string) => {

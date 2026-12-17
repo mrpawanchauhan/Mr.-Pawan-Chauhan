@@ -3,7 +3,7 @@ import { simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { createChatHandler, LIMITS } from "../../../api/chat";
 
-const ORIGIN = "https://achyuthkp27.github.io";
+const ORIGIN = "https://pawanchauhan.github.io";
 
 const userMessage = (text: string, id = Math.random().toString(36).slice(2)) => ({
   id,
@@ -25,8 +25,8 @@ const mockModel = () =>
         chunks: [
           { type: "stream-start", warnings: [] },
           { type: "text-start", id: "t" },
-          { type: "text-delta", id: "t", delta: "Achyuth builds " },
-          { type: "text-delta", id: "t", delta: "banking systems." },
+          { type: "text-delta", id: "t", delta: "Pawan Chauhan creates " },
+          { type: "text-delta", id: "t", delta: "engaging content." },
           { type: "text-end", id: "t" },
           {
             type: "finish",
@@ -51,14 +51,14 @@ describe("POST /api/chat", () => {
     process.env.CHAT_ALLOWED_ORIGINS = ORIGIN;
     const model = mockModel();
     const { POST } = createChatHandler({ model: () => model });
-    const res = await POST(request({ messages: [userMessage("Who is Achyuth?")] }));
+    const res = await POST(request({ messages: [userMessage("Who is Pawan Chauhan?")] }));
     expect(res.status).toBe(200);
     expect(res.headers.get("access-control-allow-origin")).toBe(ORIGIN);
     const body = await res.text();
-    expect(body).toContain("Achyuth builds ");
-    expect(body).toContain("banking systems.");
+    expect(body).toContain("Pawan Chauhan creates ");
+    expect(body).toContain("engaging content.");
     // The portfolio knowledge goes to the model as instructions
-    expect(JSON.stringify(model.doStreamCalls[0].prompt)).toContain("kpachyuthz@gmail.com");
+    expect(JSON.stringify(model.doStreamCalls[0].prompt)).toContain("rockpawanchauhan@gmail.com");
   });
 
   it("sends only the newest messages, to keep each request small", async () => {

@@ -75,11 +75,11 @@ export function renderStaticSite(data: StaticSiteData): string {
         text("h3", project.title),
         project.origin ? text("p", project.origin) : "",
         text("p", project.description),
-        project.problem ? `<p>Problem: ${escapeHtml(sentence(project.problem))}</p>` : "",
-        project.solution ? `<p>Approach: ${escapeHtml(sentence(project.solution))}</p>` : "",
+        project.problem ? `<p>Challenge: ${escapeHtml(sentence(project.problem))}</p>` : "",
+        project.solution ? `<p>Strategy: ${escapeHtml(sentence(project.solution))}</p>` : "",
         project.outcome ? `<p>Outcome: ${escapeHtml(sentence(project.outcome))}</p>` : "",
         `<p>${escapeHtml(project.tags.join(", "))}</p>`,
-        project.repo ? `<p>${link(project.repo, "View source")}</p>` : "",
+        project.repo ? `<p>${link(project.repo, "View case")}</p>` : "",
         "</article>",
       ].join(""),
     )
@@ -90,7 +90,7 @@ export function renderStaticSite(data: StaticSiteData): string {
       [
         text("h3", service.title),
         text("p", service.blurb),
-        `<p>Stack: ${escapeHtml(service.stack.join(", "))}</p>`,
+        `<p>Focus: ${escapeHtml(service.stack.join(", "))}</p>`,
       ].join(""),
     )
     .join("");
@@ -132,7 +132,7 @@ export function renderStaticSite(data: StaticSiteData): string {
     "<main>",
     `<section>${about}</section>`,
     `<section><h2>Work</h2>${work}</section>`,
-    `<section><h2>What I build</h2>${services}</section>`,
+    `<section><h2>What I do</h2>${services}</section>`,
     `<section><h2>How I think</h2>${principles}</section>`,
     `<section><h2>Experience</h2>${experience}${education}</section>`,
     `<section><h2>Writing</h2><ul>${writing}</ul></section>`,

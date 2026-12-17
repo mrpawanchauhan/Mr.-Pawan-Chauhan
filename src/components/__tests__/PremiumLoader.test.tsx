@@ -61,7 +61,7 @@ describe("PremiumLoader (protected splash screen)", () => {
     setEnvironment({ width: 1440, reducedMotion: false });
     renderLoader();
     expect(screen.getByText(LOADER_WORDS[0])).toBeInTheDocument();
-    expect(LOADER_WORDS[LOADER_WORDS.length - 1]).toBe("Achyuth KP");
+    expect(LOADER_WORDS[LOADER_WORDS.length - 1]).toBe("Pawan Chauhan");
   });
 
   it("always releases the page so the site is never stuck behind it", () => {

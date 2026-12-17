@@ -4,10 +4,10 @@ import path from "path";
 import { VitePWA } from "vite-plugin-pwa";
 import { seoShell } from "./vite/seoShell.ts";
 import { chatApi } from "./vite/chatApi.ts";
+import { adminApi } from "./vite/adminApi.ts";
 
 /**
- * The site is served from https://achyuthkp27.github.io/Portfolio/, so every build
- * (CI, local `npm run build`, `npm run preview`) uses the /Portfolio/ base.
+ * The site is served under the /Portfolio/ base for builds and previews.
  * The dev server stays at the root for convenience.
  */
 const PAGES_BASE = "/Portfolio/";
@@ -29,6 +29,8 @@ export default defineConfig(({ command, isPreview }) => ({
     react(),
     // Dev only: POST /api/chat from api/chat.ts, so the assistant works locally (see .env.example)
     chatApi(),
+    // Dev only: POST /api/admin/save persists Admin Panel updates directly to src/data/
+    adminApi(),
     // Build only: a plain HTML copy of the content in #root, for crawlers and no-JS readers
     seoShell(),
     VitePWA({
@@ -37,9 +39,10 @@ export default defineConfig(({ command, isPreview }) => ({
       // Install prompts fetch the manifest icons themselves; precaching them cost ~174 KB on every first visit
       includeManifestIcons: false,
       manifest: {
-        name: "Achyuth KP | Software Engineer",
-        short_name: "Achyuth KP",
-        description: "Achyuth KP, Software Engineer building reliable backend systems and AI-powered products.",
+        name: "Pawan Chauhan | Content Creator · Digital Marketing · Real Estate Consultant",
+        short_name: "Pawan Chauhan",
+        description:
+          "Pawan Chauhan — Content Creator, Digital Marketing Strategist, and Real Estate Consultant in Gurugram, India.",
         theme_color: "#000000",
         background_color: "#000000",
         display: "standalone",

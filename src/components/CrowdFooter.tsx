@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
+import { ArrowUp, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
-import { hasKeyboardAndPointer, isMacPlatform, openCommandMenu, openTerminal } from "@/lib/shortcuts";
+import { hasKeyboardAndPointer, isMacPlatform, openCommandMenu } from "@/lib/shortcuts";
 import { NAV_ITEMS } from "@/data/nav";
 import { PROFILE, SOCIALS } from "@/data/profile";
 import ScrambleNumber from "@/components/ui/ScrambleNumber";
@@ -11,30 +11,30 @@ import { Crowd } from "@/components/ui/Crowd";
 import { openChat } from "@/lib/chat";
 import { setMotionOff, useMotionOff } from "@/lib/motionPreference";
 
-/** The classic footer's profiles, plus Instagram */
-const PROFILES = [...SOCIALS, { label: "Instagram", href: PROFILE.links.instagram }];
+const PROFILES = SOCIALS;
 
 /** The same profiles as icon buttons in the strip under the crowd */
 const ICONS = [
-  { label: "GitHub", href: PROFILE.links.github, icon: <Github className="w-[18px] h-[18px]" aria-hidden="true" /> },
+  {
+    label: "Instagram",
+    href: PROFILE.links.instagram,
+    icon: <Instagram className="w-[18px] h-[18px]" aria-hidden="true" />,
+  },
   {
     label: "LinkedIn",
     href: PROFILE.links.linkedin,
     icon: <Linkedin className="w-[18px] h-[18px]" aria-hidden="true" />,
   },
   {
-    label: "Medium",
-    href: PROFILE.links.medium,
-    icon: (
-      <span className="t-heading text-[17px] leading-none" aria-hidden="true">
-        M
-      </span>
-    ),
+    label: "Facebook",
+    href: PROFILE.links.facebook,
+    icon: <Facebook className="w-[18px] h-[18px]" aria-hidden="true" />,
   },
   {
-    label: "Instagram",
-    href: PROFILE.links.instagram,
-    icon: <Instagram className="w-[18px] h-[18px]" aria-hidden="true" />,
+    label: "YouTube",
+    href: PROFILE.links.youtube,
+    highlight: true,
+    icon: <Youtube className="w-[18px] h-[18px]" aria-hidden="true" />,
   },
 ];
 
@@ -105,10 +105,18 @@ const CrowdFooter = () => {
               {PROFILE.email}
               <HoverArrow accent />
             </a>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               {PROFILES.map((s) => (
-                <li key={s.label}>
-                  <ExternalLink href={s.href} className={`${link} text-[13px] uppercase tracking-[0.03em]`}>
+                <li key={s.label} className={s.highlight ? "basis-full pt-0.5" : undefined}>
+                  <ExternalLink
+                    href={s.href}
+                    className={
+                      s.highlight
+                        ? "group inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-emerald-300 hover:bg-emerald-400 hover:text-night transition-colors duration-fast"
+                        : `${link} text-[13px] uppercase tracking-[0.03em]`
+                    }
+                  >
+                    {s.highlight && <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />}
                     {s.label}
                     <HoverArrow />
                   </ExternalLink>
@@ -163,7 +171,11 @@ const CrowdFooter = () => {
                 <ExternalLink
                   href={p.href}
                   aria-label={p.label}
-                  className="grid place-items-center w-10 h-10 rounded-[10px] border border-snow/20 text-snow/85 hover:text-night hover:bg-emerald-400 hover:border-emerald-400 transition-colors duration-fast"
+                  className={`grid place-items-center w-10 h-10 rounded-[10px] border transition-colors duration-fast ${
+                    p.highlight
+                      ? "border-emerald-400/60 bg-emerald-400/15 text-emerald-300 hover:text-night hover:bg-emerald-400 hover:border-emerald-400"
+                      : "border-snow/20 text-snow/85 hover:text-night hover:bg-emerald-400 hover:border-emerald-400"
+                  }`}
                 >
                   {p.icon}
                 </ExternalLink>
@@ -177,9 +189,6 @@ const CrowdFooter = () => {
                 <span className="t-figure text-snow/60">{mod} K</span> Quick menu
               </button>
             )}
-            <button type="button" onClick={openTerminal} className={control}>
-              <span className="t-figure text-snow/60">&gt;_</span> Terminal
-            </button>
             <button
               type="button"
               onClick={() => setMotionOff(!motionOff)}

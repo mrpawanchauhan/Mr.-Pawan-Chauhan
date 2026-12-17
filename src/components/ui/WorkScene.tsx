@@ -125,7 +125,8 @@ export const WorkScene = ({ groups, onOpen }: { groups: Project[][]; onOpen: (st
   layoutRef.current = layout;
   const { lenis } = useSmoothScroll();
   const n = groups.length;
-  const screens = momentOf(n - 1) + FOLD_AT + FOLD;
+  // On mobile (touch-first / still) skip the fold-back so WORK animation plays only once
+  const screens = still.current ? momentOf(n - 1) + EXIT_AT + EXIT : momentOf(n - 1) + FOLD_AT + FOLD;
   const { scrollYProgress: p } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   const draw = (v: number) => {
@@ -137,7 +138,11 @@ export const WorkScene = ({ groups, onOpen }: { groups: Project[][]; onOpen: (st
     // drum, and folds into the capsule, which then leaves with the page.
     // `o` is where the opening stands: the scroll itself on the way in, running back down after.
     const foldFrom = momentOf(n - 1) + FOLD_AT;
-    const o = s < foldFrom ? s : OPEN - clamp01((s - foldFrom) / FOLD) * (OPEN - SETTLED);
+    // On mobile (still) skip fold-back: o just keeps going forward, so WORK never re-animates
+    const o =
+      !still.current && s >= foldFrom
+        ? OPEN - clamp01((s - foldFrom) / FOLD) * (OPEN - SETTLED)
+        : Math.min(s, OPEN + 0.01);
 
     // The capsule rises from just below the middle (already in view as the scene arrives),
     // stops in the middle, then opens wide and lets go

@@ -1,11 +1,11 @@
 {
-  "name": "achyuth-portfolio",
+  "name": "pawan-portfolio",
   "private": true,
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
   "version": "0.0.0",
-  "homepage": "https://achyuthkp27.github.io/Portfolio",
+  "homepage": "https://pawanchauhan.github.io/Portfolio",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,6 +29,9 @@
     "@ai-sdk/google": "^4.0.124",
     "@ai-sdk/provider": "^4.0.39",
     "@ai-sdk/react": "^4.0.183",
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
+    "@supabase/supabase-js": "^2.119.2",
     "ai": "^7.0.179",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.43.0",

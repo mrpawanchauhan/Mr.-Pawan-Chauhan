@@ -14,9 +14,9 @@ export const openChat = (question?: string) =>
 
 /** Shown before the first message, as one-tap questions */
 export const SUGGESTED_QUESTIONS = [
-  "Tell me about Achyuth.",
-  "What are his technical skills?",
-  "What projects has he worked on?",
-  "What is his professional experience?",
+  "Tell me about Pawan Chauhan.",
+  "What content & marketing services does he offer?",
+  "How does he help with Gurugram real estate?",
+  "What is his experience?",
   "How can I contact him?",
 ];

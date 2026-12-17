@@ -9,28 +9,23 @@ import { StackIntro } from "./ui/StackCard";
 import { StoryDialog, WorkCard } from "./ui/WorkCard";
 import { WorkScene } from "./ui/WorkScene";
 
-/** Every project, in order: the banking systems first, then applied AI, then VoxOs */
-const ORDER = [...WORK.banking, ...WORK.ai, WORK.spotlight];
-/** How the deck shares cards: related projects sit on one card, in the same order */
+/** Every project, in order: content & digital marketing, then real estate consulting, then spotlight */
+const ORDER = [...WORK.marketing, ...WORK.realEstate, WORK.spotlight];
+/** How the deck shares cards: related highlights sit on one card, in order */
 const GROUPS = [
-  ["card-tokenization", "virtual-cards-google-pay"],
-  ["duplicate-alerts-race-condition"],
-  ["multi-region-apis", "corporate-banking-microservices"],
-  ["totp-authentication-system", "elk-observability-rollout"],
-  ["llm-banking-chatbot", "aegis-ai", "kairo-offline-ai-bank"],
-  ["voxos"],
+  ["performance-marketing-funnels", "web-design-conversion-pages"],
+  ["gurugram-luxury-property-campaigns", "buyer-investment-advisory"],
+  ["property-walkthrough-video-series", "personal-brand-storytelling"],
+  ["local-seo-search-capture", "channel-partner-digital-desk"],
+  ["short-form-video-growth"],
 ];
 
 /**
  * (Selected work): a short header, then the WORK capsule that opens into a wall of letters,
- * with the projects stacking up over it as a deck, related ones sharing a card. Each project
- * carries its title, what it is, stack and source; "How it was built" opens its story.
- * Reduced motion, and screens too short for the deck, get the same cards as a plain grid with
- * the story printed in each.
+ * with the highlights stacking up over it as a deck, related ones sharing a card.
  */
 const WorkSection = () => {
   const reduceMotion = useReducedMotionConfig();
-  // A phone on its side is too short for the pinned deck: it gets the plain list of cards
   const short = useMediaQuery("(max-height: 560px)");
   const [story, setStory] = useState<Project | null>(null);
   const closeStory = useCallback(() => setStory(null), []);
@@ -43,20 +38,20 @@ const WorkSection = () => {
         label="My work"
         title={
           <>
-            Systems that move money,
-            <br className="hidden md:block" /> and the AI on top.
+            Content that connects,
+            <br className="hidden md:block" /> campaigns &amp; real estate.
           </>
         }
       >
         <p>
-          The card, payment, and alerting systems I have built at a bank, then AI I&apos;ve shipped there and built on
-          my own time. <span className="text-snow">Client specifics are generalised and no metrics are invented.</span>
+          Selected highlights across content creation, digital marketing funnels, and Gurugram real estate consulting.{" "}
+          <span className="text-snow">Built around real audience trust and clear conversion strategy.</span>
         </p>
         <ExternalLink
-          href={PROFILE.links.github}
+          href={PROFILE.links.instagram}
           className="mt-2 py-3 inline-flex items-center gap-1.5 t-figure text-xs uppercase tracking-[0.18em] text-snow/70 hover:text-snow transition-colors"
         >
-          All code on GitHub <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          Follow on Instagram <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
         </ExternalLink>
       </StackIntro>
 

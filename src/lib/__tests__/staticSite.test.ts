@@ -5,7 +5,7 @@ import { WORK, projectBySlug } from "@/data/projects";
 import { posts } from "@/data/writing";
 import { escapeHtml, renderStaticSite, STATIC_SITE_ID, type StaticSiteData } from "../staticSite";
 
-const work = [...WORK.banking, ...WORK.ai, WORK.spotlight].map(projectBySlug);
+const work = [...WORK.marketing, ...WORK.realEstate, WORK.spotlight].map(projectBySlug);
 const realData: StaticSiteData = {
   profile: PROFILE,
   socials: SOCIALS,
@@ -36,7 +36,7 @@ describe("renderStaticSite", () => {
     const h1s = body.querySelectorAll("h1");
     expect(h1s).toHaveLength(1);
     expect(textOf(h1s[0])).toContain(PROFILE.name);
-    expect(textOf(h1s[0])).toContain("Software Engineer");
+    expect(textOf(h1s[0])).toContain(PROFILE.title);
   });
 
   it("includes the intro", () => {
@@ -46,7 +46,7 @@ describe("renderStaticSite", () => {
   it("lists every Work project title in order", () => {
     const titles = Array.from(body.querySelectorAll("h3")).map((h) => h.textContent ?? "");
     const workTitles = work.map((p) => p.title);
-    expect(work).toHaveLength(WORK.banking.length + WORK.ai.length + 1);
+    expect(work).toHaveLength(WORK.marketing.length + WORK.realEstate.length + 1);
     expect(titles.filter((t) => workTitles.includes(t))).toEqual(workTitles);
   });
 
@@ -62,7 +62,9 @@ describe("renderStaticSite", () => {
     for (const service of SERVICES) expect(body.textContent).toContain(service.title);
     const hrefs = Array.from(body.querySelectorAll("a")).map((a) => a.getAttribute("href"));
     expect(hrefs).toContain(`mailto:${PROFILE.email}`);
-    expect(hrefs).toContain(PROFILE.links.github);
+    expect(hrefs).toContain(PROFILE.links.instagram);
+    expect(hrefs).toContain(PROFILE.links.youtube);
+    expect(hrefs).toContain(PROFILE.links.facebook);
     expect(hrefs).toContain(PROFILE.links.linkedin);
   });
 

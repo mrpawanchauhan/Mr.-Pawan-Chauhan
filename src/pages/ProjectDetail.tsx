@@ -232,7 +232,7 @@ const ProjectDetail = () => {
         <div className="flex flex-wrap items-center gap-3">
           {unavailable && slug && (
             <PillLink
-              href={`${PROFILE.links.github}/${encodeURIComponent(slug)}`}
+              href={`https://github.com/pawanchauhan/${encodeURIComponent(slug)}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -264,8 +264,8 @@ const ProjectDetail = () => {
     >
       <SEO
         title={project.name}
-        description={project.description || "GitHub repository"}
-        url={`https://achyuthkp27.github.io/Portfolio/#/project/${slug}`}
+        description={project.description || "Portfolio highlight"}
+        url={`https://pawanchauhan.github.io/Portfolio/#/project/${slug}`}
       />
       <main
         id="main-content"
@@ -276,7 +276,7 @@ const ProjectDetail = () => {
           <button
             type="button"
             onClick={() => navigate(`/?scrollTo=${slug}`)}
-            aria-label="Back to projects"
+            aria-label="Back to highlights"
             data-magnetic
             className="group inline-flex items-center gap-2 h-11 px-5 rounded-pill border border-line text-[13px] font-medium uppercase tracking-[0.02em] hover:border-fg/60 transition-colors duration-base"
           >
@@ -284,9 +284,9 @@ const ProjectDetail = () => {
               className="w-4 h-4 transition-transform duration-fast group-hover:-translate-x-0.5"
               aria-hidden="true"
             />
-            Back to open source
+            Back to insights
           </button>
-          <p className="t-figure text-[13px] text-muted hidden sm:block">Open source · {PROFILE.name}</p>
+          <p className="t-figure text-[13px] text-muted hidden sm:block">Showcase · {PROFILE.name}</p>
         </div>
 
         {/* The repository: its name at the scale of the screen, the facts beside it */}

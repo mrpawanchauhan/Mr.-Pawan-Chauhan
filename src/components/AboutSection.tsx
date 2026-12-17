@@ -13,18 +13,14 @@ import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { useLocalTime } from "@/hooks/useLocalTime";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { fetchLatestRepositories, type GitHubRepo } from "@/lib/github";
 import { reveal } from "@/lib/motion";
-import { clamp01, monthDay } from "@/lib/format";
+import { clamp01 } from "@/lib/format";
 import { phase } from "@/lib/phase";
 
 const STATEMENT =
-  "I spent five years building the systems that move money. Now I build the AI that works on top of them, with the same standards.";
+  "I spend five years building complete growth engines—combining Meta & Google Ads lead generation, conversion-focused website design, and real estate consulting.";
 
 const card = "spot relative rounded-lg border border-line bg-tile overflow-hidden";
-
-/** The pale ground of the belief section above, continued behind this sheet's top corners */
-const PALE = "hsl(var(--pale))";
 
 /** The live counter card: on wide screens the rest of the bento is dealt out from behind it */
 const ANCHOR = 2;
@@ -38,14 +34,16 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** The counter card's face: the name, the live counter, and the line under it */
 const CounterFace = ({ timerRef }: { timerRef?: React.Ref<HTMLDivElement> }) => (
   <>
-    <span className="relative t-figure text-[13px] tracking-[0.3em] uppercase text-snow/70">Achyuth KP</span>
+    <span className="relative t-figure text-[13px] tracking-[0.3em] uppercase text-snow/70">{PROFILE.name}</span>
     <div ref={timerRef} className="relative my-auto py-8">
       <ExperienceTimer startDate={PROFILE.careerStart} compact />
     </div>
     <div className="relative">
-      <p className="t-heading text-3xl md:text-4xl">Production first</p>
+      <p className="t-heading text-3xl md:text-4xl">Impact first</p>
       <DrawRule center className="w-10 bg-snow/30 my-4" />
-      <p className="t-body text-snow/70 text-[15px]">Five years of backend systems, now applied to AI that ships.</p>
+      <p className="t-body text-snow/70 text-[15px]">
+        Five years of Meta &amp; Google lead generation, website designing, and real estate consulting.
+      </p>
     </div>
   </>
 );
@@ -89,19 +87,6 @@ const AboutSection = () => {
     e.currentTarget.style.setProperty("--spot-o", "0");
   }, []);
   const time = useLocalTime(PROFILE.timeZone);
-  const [latest, setLatest] = useState<GitHubRepo | null>(null);
-  const [latestDone, setLatestDone] = useState(false);
-  useEffect(() => {
-    const c = new AbortController();
-    fetchLatestRepositories(12, c.signal).then((r) => {
-      // Newest by push date, not the featured ordering the list uses
-      const newest = [...r].sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
-      if (c.signal.aborted) return;
-      if (newest) setLatest(newest);
-      setLatestDone(true);
-    });
-    return () => c.abort();
-  }, []);
 
   // The sheet rises out of the pale section as an inset rounded card, opens to full bleed,
   // then closes back into a card as it leaves. Clip-path keeps the copy unscaled and crisp.
@@ -274,11 +259,7 @@ const AboutSection = () => {
   };
 
   return (
-    <section
-      id="about"
-      className="theme-dark text-snow scroll-mt-16"
-      style={{ background: `linear-gradient(to bottom, ${PALE} 0, ${PALE} 50%, hsl(var(--night)) 50%)` }}
-    >
+    <section id="about" className="theme-dark bg-night text-snow scroll-mt-16">
       <motion.div ref={sheet} style={{ clipPath }} className="bg-graphite px-6 md:px-10 lg:px-12 py-20 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -334,10 +315,10 @@ const AboutSection = () => {
                 {/* Founder card */}
                 <motion.div ref={setCard(0)} className={`${card} md:col-span-6 lg:col-span-5 p-6 md:p-8 flex flex-col`}>
                   <span className="flex items-center gap-2 t-figure text-xs text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Open to
-                    opportunities
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Gurugram · 5+ Years
+                    Experience
                   </span>
-                  <h3 className="t-heading text-4xl md:text-5xl mt-6">From the engineer</h3>
+                  <h3 className="t-heading text-4xl md:text-5xl mt-6">From the creator</h3>
                   <span className="block w-10 h-px bg-line mt-5 mb-5" aria-hidden="true" />
                   <p className="t-body text-snow/80 max-w-md">{PROFILE.intro}</p>
                   <div className="mt-auto pt-8 flex items-center gap-5">
@@ -361,9 +342,9 @@ const AboutSection = () => {
                   className={`${card} hidden lg:flex lg:col-span-1 flex-col items-center justify-between py-6`}
                 >
                   <span className="t-figure text-xs text-muted [writing-mode:vertical-rl] rotate-180">
-                    Software Engineer
+                    Lead Gen · Web Design · Real Estate
                   </span>
-                  <span className="t-heading text-xl [writing-mode:vertical-rl] rotate-180">Achyuth KP</span>
+                  <span className="t-heading text-xl [writing-mode:vertical-rl] rotate-180">{PROFILE.name}</span>
                 </motion.div>
 
                 {/* Tall dark card with the live counter over smoke */}
@@ -401,24 +382,25 @@ const AboutSection = () => {
                     ))}
                   </svg>
                   <h3 className="relative t-heading text-3xl md:text-4xl">
-                    Reliable systems.
+                    Lead generation.
                     <br />
-                    <span className="text-emerald-400">Useful AI.</span>
+                    <span className="text-emerald-400">Web &amp; growth.</span>
                   </h3>
                   <DrawRule center className="w-10 relative bg-line my-5" />
                   <p className="relative t-body text-snow/70 text-[15px]">
-                    Correctness, security, and observability stay in scope from the first commit to the last.
+                    Meta &amp; Google Ads funnels, conversion-ready websites, and Gurugram real estate expertise under
+                    one roof.
                   </p>
                 </motion.div>
 
                 {/* Story + actions */}
                 <motion.div ref={setCard(4)} className={`${card} md:col-span-6 lg:col-span-8 p-6 md:p-8 flex flex-col`}>
-                  <h3 className="t-heading text-3xl md:text-4xl">Same platform, higher bar</h3>
+                  <h3 className="t-heading text-3xl md:text-4xl">Full-stack growth &amp; web expertise</h3>
                   <DrawRule className="w-10 bg-line mt-5 mb-5" />
                   <p className="t-body text-snow/70">
-                    I started at FIS Global, was promoted to Senior Software Engineer, and moved with the same platform
-                    and client to Cognizant. The interesting problems now sit where reliable systems meet AI: models
-                    that are useful, gated, and observable in production, not just in a demo.
+                    From designing fast, conversion-focused websites and landing pages to running Meta &amp; Google Ads
+                    lead generation with Pixel, CAPI, and real-time CRM tracking—I build end-to-end digital systems that
+                    turn traffic into high-intent conversations.
                   </p>
                   <button
                     type="button"
@@ -439,9 +421,9 @@ const AboutSection = () => {
                   data-reveal-skip
                   className="spot spot-light group relative rounded-lg overflow-hidden md:col-span-6 lg:col-span-4 bg-snow p-6 md:p-8 flex flex-col"
                 >
-                  <p className="relative t-heading text-3xl md:text-4xl text-night">Services in the estate</p>
+                  <p className="relative t-heading text-3xl md:text-4xl text-night">Years making an impact online</p>
                   <p className="relative t-wordmark leading-none text-[6rem] md:text-[7.5rem] mt-auto pt-8 text-night">
-                    <ScrambleNumber value="30" suffix="+" suffixClassName="text-emerald-500 plus-pulse" />
+                    <ScrambleNumber value="5" suffix="+" suffixClassName="text-emerald-500 plus-pulse" />
                   </p>
                   <DrawRule className="w-10 relative bg-night/40 mt-4" />
                 </motion.div>
@@ -468,48 +450,36 @@ const AboutSection = () => {
                           <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
                           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
                         </span>
-                        Open
+                        Active
                       </p>
-                      <p className="t-caps text-muted text-[12px] mt-2">To opportunities</p>
+                      <p className="t-caps text-muted text-[12px] mt-2">Building &amp; Scaling</p>
                     </div>
                   </div>
                 </motion.div>
 
-                {/* Latest public push */}
+                {/* Current focus card */}
                 <motion.div
                   ref={setCard(7)}
                   className={`${card} md:col-span-3 lg:col-span-8 p-6 md:p-8 flex flex-col min-w-0`}
                 >
-                  <p className="t-label mb-auto">Latest on GitHub</p>
-                  {latest ? (
+                  <p className="t-label mb-auto">Current focus</p>
+                  <div className="mt-6 flex items-end justify-between gap-6 min-w-0">
+                    <div className="min-w-0">
+                      <p className="t-heading text-2xl md:text-3xl break-words">
+                        Meta &amp; Google Lead Gen · Web Design · Real Estate
+                      </p>
+                      <p className="t-body text-muted mt-1 line-clamp-2">
+                        Performance ad funnels, conversion-ready websites, CRM automation, and Gurugram property
+                        advisory.
+                      </p>
+                    </div>
                     <ExternalLink
-                      href={latest.html_url}
-                      className="group mt-6 flex items-end justify-between gap-6 min-w-0"
+                      href={PROFILE.links.youtube}
+                      className="shrink-0 inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-3.5 py-1.5 t-figure text-xs text-emerald-300 hover:bg-emerald-400 hover:text-night transition-colors duration-fast"
                     >
-                      <span className="min-w-0">
-                        <span className="block t-heading text-2xl md:text-3xl break-words">{latest.name}</span>
-                        <span className="block t-body text-muted mt-1 line-clamp-2">{latest.description}</span>
-                      </span>
-                      <span className="shrink-0 flex items-center gap-3 t-figure text-xs text-muted">
-                        {monthDay(latest.updated_at)}
-                        <HoverArrow accent />
-                      </span>
+                      YouTube <HoverArrow accent />
                     </ExternalLink>
-                  ) : (
-                    <p className="mt-6 t-figure text-xs text-muted">
-                      {latestDone ? (
-                        // GitHub didn't answer (rate limit, offline): point at the profile instead of waiting forever
-                        <ExternalLink
-                          href={PROFILE.links.github}
-                          className="underline underline-offset-4 hover:text-snow"
-                        >
-                          See it on GitHub
-                        </ExternalLink>
-                      ) : (
-                        "Fetching…"
-                      )}
-                    </p>
-                  )}
+                  </div>
                 </motion.div>
               </div>
               {/* Scroll for the counter to fill the screen, shrink into its slot, and for the pinned

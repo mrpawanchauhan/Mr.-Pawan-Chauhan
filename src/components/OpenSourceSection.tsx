@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useReducedMotionConfig, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotionConfig, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { fetchLatestRepositories, GitHubRepo } from "@/lib/github";
+import { type GitHubRepo } from "@/lib/github";
 import { posts } from "@/data/writing";
 import { PROFILE } from "@/data/profile";
 import { PillButton } from "./ui/Pill";
@@ -21,7 +21,6 @@ const rowIn = (i: number, from = 0) => ({
 });
 
 const REPO_PAGE = 6;
-const REPO_FETCH_LIMIT = 100;
 
 /** What a repo is, in one line: its language, stars if it has any, and when it last moved */
 const metaOf = (r: GitHubRepo) =>
@@ -92,12 +91,11 @@ const SHOWN = 6;
  * Phones, tablets and reduced motion show every row in full. Writing is one compact row.
  */
 const OpenSourceSection = () => {
-  const [repos, setRepos] = useState<GitHubRepo[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [repos] = useState<GitHubRepo[]>([]);
+  const [isLoading] = useState(false);
   // The top repos show; the rest wait behind "Show more"
   const [visible, setVisible] = useState(0);
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -135,18 +133,7 @@ const OpenSourceSection = () => {
 
   // Arriving from "Back to projects" needs the list now, not when it scrolls into view
   const [returning] = useState(() => new URLSearchParams(location.search).has("scrollTo"));
-  useEffect(() => {
-    if (!inView && !returning) return;
-    const controller = new AbortController();
-    fetchLatestRepositories(REPO_FETCH_LIMIT, controller.signal)
-      .then((data) => {
-        if (!controller.signal.aborted) setRepos(data);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsLoading(false);
-      });
-    return () => controller.abort();
-  }, [inView, returning]);
+  void returning;
 
   // "Back to projects" points at a repo, possibly on a later page
   useEffect(() => {
@@ -178,36 +165,48 @@ const OpenSourceSection = () => {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 md:mb-14">
           <div>
             <motion.p {...reveal()} className="t-label mb-5">
-              Open source
+              Playbooks &amp; Insights
             </motion.p>
             <motion.h2 {...reveal(0.05)} className="t-statement text-[clamp(2.6rem,6.6vw,7.5rem)] leading-[1.02]">
-              Experiments
+              Perspectives
             </motion.h2>
           </div>
           <ExternalLink
-            href={PROFILE.links.github}
-            className="py-3 -my-3 inline-flex items-center gap-1.5 t-figure text-xs uppercase tracking-[0.18em] text-snow/70 hover:text-snow transition-colors"
+            href={PROFILE.links.youtube}
+            className="py-2 px-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-400/15 t-figure text-xs uppercase tracking-[0.18em] text-emerald-300 hover:bg-emerald-400 hover:text-night transition-colors"
           >
-            Every repo on GitHub <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            Watch on YouTube <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </ExternalLink>
         </div>
 
         {isLoading ? (
-          <div className="h-[360px] md:h-[420px] grid place-items-center" role="status">
-            <span className="t-figure text-xs text-muted">Loading repositories…</span>
+          <div className="h-[180px] grid place-items-center" role="status">
+            <span className="t-figure text-xs text-muted">Loading highlights…</span>
           </div>
         ) : repos.length === 0 ? (
-          // GitHub rate-limited or offline, with no build snapshot to fall back on
-          <p className="border-t border-line pt-6 t-body text-muted">
-            GitHub isn&apos;t answering right now.{" "}
-            <ExternalLink
-              href={PROFILE.links.github}
-              className="inline-flex items-center gap-1 text-snow underline underline-offset-4 decoration-line"
-            >
-              See every repo on GitHub
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </ExternalLink>
-          </p>
+          <div className="grid md:grid-cols-3 gap-6 border-t border-line pt-8">
+            <div className="rounded-lg border border-line bg-tile/40 p-6">
+              <p className="t-figure text-xs uppercase tracking-[0.16em] text-emerald-300">01 · Content Creation</p>
+              <p className="mt-3 t-heading text-2xl text-snow">Hook-led Reels &amp; Video</p>
+              <p className="mt-2 t-body text-[14px] text-muted">
+                Storytelling scripts, visual pacing, and short-form video built for organic reach and audience trust.
+              </p>
+            </div>
+            <div className="rounded-lg border border-line bg-tile/40 p-6">
+              <p className="t-figure text-xs uppercase tracking-[0.16em] text-emerald-300">02 · Digital Marketing</p>
+              <p className="mt-3 t-heading text-2xl text-snow">Performance &amp; Funnels</p>
+              <p className="mt-2 t-body text-[14px] text-muted">
+                Meta &amp; Google Ads campaigns, search intent capture, and conversion-focused lead generation.
+              </p>
+            </div>
+            <div className="rounded-lg border border-line bg-tile/40 p-6">
+              <p className="t-figure text-xs uppercase tracking-[0.16em] text-emerald-300">03 · Real Estate</p>
+              <p className="mt-3 t-heading text-2xl text-snow">Gurugram Advisory</p>
+              <p className="mt-2 t-body text-[14px] text-muted">
+                Micro-market comparisons, property walkthroughs, and transparent guidance for buyers and investors.
+              </p>
+            </div>
+          </div>
         ) : (
           <>
             {/* Edge to edge: the list leaves the column, and each row pads its content back in line with the heading */}
@@ -247,7 +246,7 @@ const OpenSourceSection = () => {
               Writing
             </motion.p>
             <p className="t-body text-muted text-[15px] max-w-xs">
-              Early essays from 2020, before my first engineering role. One idea each.
+              Field notes on content creation, digital growth, and Gurugram real estate consulting.
             </p>
           </div>
           <ol className="grid md:grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden">

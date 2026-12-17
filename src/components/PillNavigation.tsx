@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { MoreHorizontal } from "lucide-react";
-import { hasKeyboardAndPointer, isMacPlatform, openCommandMenu, openTerminal } from "@/lib/shortcuts";
+import { hasKeyboardAndPointer, isMacPlatform, openCommandMenu } from "@/lib/shortcuts";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -149,7 +149,6 @@ const PillNavigation = () => {
           active={active}
           onClose={() => close()}
           onGo={(id) => close(() => scrollToSection(id))}
-          onTerminal={() => close(openTerminal)}
         />
       )}
     </>

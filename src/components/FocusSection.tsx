@@ -13,17 +13,17 @@ const years = Math.floor((Date.now() - PROFILE.careerStart.getTime()) / (365.25 
 
 /** Real figures only, placed around the card: left column top-down, then right */
 const STATS = [
-  { value: `${years}+`, label: "Years building production systems", side: "left", top: "16%" },
-  { value: "30+", label: "Services in the estate", side: "left", top: "46%" },
-  // The same 30% step as the left pair (16% → 46%), measured up from 2024 below it
+  { value: `${years}+`, label: "Years creating & consulting", side: "left", top: "16%" },
+  { value: "3", label: "Core pillars: Content, Marketing, Real Estate", side: "left", top: "46%" },
+  // The same 30% step as the left pair (16% → 46%), measured up from 2021 below it
   {
-    value: "3",
-    label: "Banking channels on one platform",
+    value: "5+",
+    label: "Growth & social platforms",
     side: "right",
     bottom: `calc(50% - ${CARD_H} / 2 + 30%)`,
   },
   // Sits on the card's bottom edge: its last line lines up with the card's foot
-  { value: "2024", label: "Above & Beyond award, FIS Global", side: "right", bottom: `calc(50% - ${CARD_H} / 2)` },
+  { value: "2021", label: "Making an impact online since", side: "right", bottom: `calc(50% - ${CARD_H} / 2)` },
 ] as const;
 
 /**
@@ -64,7 +64,7 @@ const FocusSection = () => {
               What I believe
             </p>
             <h2 className="mt-5 t-statement text-[2.6rem] sm:text-[3rem] md:text-[4.4rem]">
-              I build things that work when it matters.
+              I create work that moves people to act.
             </h2>
             <div className="relative aspect-[4/5] my-6 md:my-8 rounded-sm overflow-hidden" aria-hidden="true">
               <Portrait
@@ -74,8 +74,8 @@ const FocusSection = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
             </div>
             <p className="text-[15px] leading-[1.55] text-snow/85">
-              Reliable systems are built through clear thinking, small verified steps, and decisions that still make
-              sense at 2 AM.
+              Great content earns attention, smart digital marketing turns it into demand, and honest consulting builds
+              lasting trust in real estate.
             </p>
             <p className="mt-4 font-signature text-[2.8rem] md:text-[3.4rem] leading-none text-snow">{PROFILE.first}</p>
           </div>
@@ -125,9 +125,7 @@ const FocusSection = () => {
                 <span className="w-1 h-1 rounded-full bg-emerald-400" aria-hidden="true" />
                 What I believe
               </p>
-              <h2 className="mt-5 t-statement text-[3rem] md:text-[4.4rem]">
-                I build things that work when it matters.
-              </h2>
+              <h2 className="mt-5 t-statement text-[3rem] md:text-[4.4rem]">I create work that moves people to act.</h2>
             </div>
             {/* The portrait, in the open space between the belief and the signature */}
             <div className="relative flex-1 min-h-0 my-6 md:my-8 rounded-sm overflow-hidden" aria-hidden="true">
@@ -142,8 +140,8 @@ const FocusSection = () => {
                 {PROFILE.first}
               </p>
               <p className="sm:text-right text-[14px] md:text-[15px] leading-[1.55] text-snow/85 sm:max-w-[230px]">
-                Reliable systems are built through clear thinking, small verified steps, and decisions that still make
-                sense at 2 AM.
+                Great content earns attention, smart digital marketing turns it into demand, and honest consulting
+                builds lasting trust in real estate.
               </p>
             </div>
           </div>

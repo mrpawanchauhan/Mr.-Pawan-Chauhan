@@ -13,7 +13,7 @@ export interface Elapsed {
 const daysInMonth = (year: number, month: number) => new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 
 /**
- * Time from start to now, counted on the Bengaluru calendar so it reads the same for every visitor.
+ * Time from start to now, counted on the IST (Gurugram) calendar so it reads the same for every visitor.
  * Returns all zeros when now is before start.
  */
 export const elapsedSince = (start: Date, now: Date): Elapsed => {

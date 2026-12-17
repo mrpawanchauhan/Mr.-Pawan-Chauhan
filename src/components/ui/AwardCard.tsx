@@ -89,24 +89,15 @@ const Trophy = ({
             }}
           />
           <p className="relative mt-6 font-body text-[16px] font-semibold leading-tight">
-            Above &amp; Beyond
+            Milestone
             <br />
-            Individual Award
+            Recognition
           </p>
-          <p className="relative mt-2 text-[12px] font-medium text-emerald-300">FIS Global · Q1</p>
+          <p className="relative mt-2 text-[12px] font-medium text-emerald-300">Digital Growth · Gurugram</p>
           <span className="relative block w-10 h-px bg-snow/50 mt-5 mb-6" />
-          <img
-            src={`${import.meta.env.BASE_URL}images/fis-logo-white.png`}
-            alt=""
-            width={422}
-            height={178}
-            loading="lazy"
-            decoding="async"
-            className="relative w-[84px] h-auto"
-          />
-          <p className="relative t-figure text-[12px] text-snow/60 mt-1 tracking-[0.2em]">Global</p>
-          <p className="relative mt-7 text-[12px] font-medium text-snow/90">Critical project delivery</p>
-          <p className="relative t-figure text-sm text-snow/60 mt-1 mb-1">2024</p>
+          <p className="relative t-figure text-[12px] text-snow/60 mt-1 tracking-[0.2em]">Pawan Chauhan</p>
+          <p className="relative mt-7 text-[12px] font-medium text-snow/90">Content &amp; Property Campaigns</p>
+          <p className="relative t-figure text-sm text-snow/60 mt-1 mb-1">2021–2026</p>
         </div>
         {/* Base */}
         <div className="relative mx-[-14px] mt-[-2px] h-7 rounded-[4px] bg-gradient-to-b from-[hsl(200_6%_16%)] to-[hsl(200_8%_6%)] shadow-[0_24px_40px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_hsl(0_0%_100%/0.12)]" />
@@ -183,14 +174,13 @@ export const AwardCard = () => {
       <div aria-hidden="true" className="grain absolute inset-0 pointer-events-none opacity-[0.07] mix-blend-screen" />
       <div className="relative flex flex-col justify-center min-w-0">
         <p className="t-figure text-[13px] uppercase tracking-[0.2em] text-emerald-200/70">
-          Individual recognition · Q1 2024
+          Five-year milestone · Gurugram
         </p>
         <h4 className="t-heading text-3xl md:text-4xl mt-4">
-          Above &amp; Beyond <span className="text-shine">Award</span>
+          Content &amp; Growth <span className="text-shine">Impact</span>
         </h4>
         <p className="mt-4 t-body text-snow/75 max-w-sm">
-          Given by FIS Global for critical project delivery on the First Citizens Bank platform. One of the individual
-          awards for the quarter, not a team credit.
+          Consistent execution across content creation, digital marketing funnels, and Gurugram real estate consulting.
         </p>
       </div>
       {/* Stacked: the trophy at 70% in a shorter stage, so the card stays about one screen tall */}

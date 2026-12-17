@@ -7,10 +7,10 @@ describe("cleanReadme", () => {
       '<p><img src="assets/shot.png"><img src="./docs/a.png"><img src="https://x.test/y.png"></p>' +
       '<a href="docs/GUIDE.md">guide</a><a href="https://example.com">site</a><a href="#install">jump</a><a href="mailto:a@b.c">mail</a>';
     const out = cleanReadme(html, "demo-repo");
-    expect(out).toContain('src="https://raw.githubusercontent.com/achyuthkp27/demo-repo/HEAD/assets/shot.png"');
-    expect(out).toContain('src="https://raw.githubusercontent.com/achyuthkp27/demo-repo/HEAD/docs/a.png"');
+    expect(out).toContain('src="https://raw.githubusercontent.com/pawanchauhan/demo-repo/HEAD/assets/shot.png"');
+    expect(out).toContain('src="https://raw.githubusercontent.com/pawanchauhan/demo-repo/HEAD/docs/a.png"');
     expect(out).toContain('src="https://x.test/y.png"');
-    expect(out).toContain('href="https://github.com/achyuthkp27/demo-repo/blob/HEAD/docs/GUIDE.md"');
+    expect(out).toContain('href="https://github.com/pawanchauhan/demo-repo/blob/HEAD/docs/GUIDE.md"');
     expect(out).toContain('href="https://example.com"');
     expect(out).toContain('href="#install"');
     expect(out).toContain('href="mailto:a@b.c"');

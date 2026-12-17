@@ -15,6 +15,8 @@ import SEO from "@/components/SEO";
 const WorkSection = lazy(() => import("@/components/WorkSection"));
 const FocusSection = lazy(() => import("@/components/FocusSection"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
+const YouTubeSection = lazy(() => import("@/components/YouTubeSection"));
+const InstagramSection = lazy(() => import("@/components/InstagramSection"));
 const ServicesSection = lazy(() => import("@/components/ServicesSection"));
 const VisionSection = lazy(() => import("@/components/VisionSection"));
 const ExperienceSection = lazy(() => import("@/components/ExperienceSection"));
@@ -53,6 +55,12 @@ const Index = () => {
             doesn't shift as they mount; re-measure when a section's layout changes */}
         <LazySection minHeight="320vh">
           <FocusSection />
+        </LazySection>
+        <LazySection sectionId="youtube" minHeight="1180px" minHeightMobile="1350px">
+          <YouTubeSection />
+        </LazySection>
+        <LazySection sectionId="instagram" minHeight="860px" minHeightMobile="1180px">
+          <InstagramSection />
         </LazySection>
         <LazySection sectionId="about" minHeight="calc(1823px + 130vh)" minHeightMobile="3096px">
           <AboutSection />

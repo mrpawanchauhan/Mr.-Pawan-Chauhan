@@ -8,11 +8,13 @@ interface SEOProps {
   type?: string;
 }
 
-const SITE_URL = "https://achyuthkp27.github.io/Portfolio/";
+const SITE_URL = "https://pawanchauhan.github.io/Portfolio/";
 
-const DEFAULT_TITLE = "Achyuth KP | Software Engineer | Backend systems & AI products";
+const DEFAULT_TITLE = "Pawan Chauhan | Meta & Google Lead Gen · Web Design · Real Estate";
 const DEFAULT_DESCRIPTION =
-  "Achyuth KP, Software Engineer building card, payment, and authentication systems for a bank, plus AI-powered products: Java, Spring Boot, Kafka, Python, Spring AI, LangChain4j, and Azure OpenAI.";
+  "Five years of expertise in Meta & Google Ads lead generation, high-converting website design, content creation, and Gurugram real estate consulting.";
+const DEFAULT_KEYWORDS =
+  "Pawan Chauhan, Meta Ads Lead Generation, Google Ads Specialist, Website Designing, Conversion Landing Pages, Digital Marketing Strategist, Performance Marketing, CRM Lead Automation, Gurugram Real Estate Consultant, Content Creator";
 
 /**
  * Per-route meta. index.html carries the same tags marked data-rh, so Helmet replaces them
@@ -22,11 +24,11 @@ const DEFAULT_DESCRIPTION =
 const SEO = ({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
-  image = `${SITE_URL}og-image.jpg?v=2`,
+  image = `${SITE_URL}og-image.jpg?v=3`,
   url = SITE_URL,
   type = "website",
 }: SEOProps) => {
-  const fullTitle = title === DEFAULT_TITLE ? title : `${title} | Achyuth KP`;
+  const fullTitle = title === DEFAULT_TITLE ? title : `${title} | Pawan Chauhan`;
 
   return (
     <Helmet>
@@ -34,6 +36,7 @@ const SEO = ({
       <title>{fullTitle}</title>
       <meta name="title" content={fullTitle} />
       <meta name="description" content={description} />
+      <meta name="keywords" content={DEFAULT_KEYWORDS} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

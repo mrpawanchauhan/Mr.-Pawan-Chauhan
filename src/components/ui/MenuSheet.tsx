@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Github, Instagram, Linkedin, X } from "lucide-react";
+import { Facebook, Instagram, Linkedin, X, Youtube } from "lucide-react";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { NAV_ITEMS } from "@/data/nav";
 import { PROFILE } from "@/data/profile";
@@ -11,21 +11,19 @@ export type SheetState = "open" | "closing";
 /** The sections that aren't in the main list, by their own headings */
 const MORE = [
   { label: "How I think", id: "vision" },
-  { label: "Open source", id: "open-source" },
+  { label: "YouTube", id: "youtube" },
+  { label: "Insights", id: "open-source" },
 ] as const;
 
 const PROFILES = [
   { label: "Instagram", href: PROFILE.links.instagram, icon: <Instagram className="w-5 h-5" aria-hidden="true" /> },
-  { label: "GitHub", href: PROFILE.links.github, icon: <Github className="w-5 h-5" aria-hidden="true" /> },
   { label: "LinkedIn", href: PROFILE.links.linkedin, icon: <Linkedin className="w-5 h-5" aria-hidden="true" /> },
+  { label: "Facebook", href: PROFILE.links.facebook, icon: <Facebook className="w-5 h-5" aria-hidden="true" /> },
   {
-    label: "Medium",
-    href: PROFILE.links.medium,
-    icon: (
-      <span className="t-heading text-[20px] leading-none" aria-hidden="true">
-        M
-      </span>
-    ),
+    label: "YouTube",
+    href: PROFILE.links.youtube,
+    highlight: true,
+    icon: <Youtube className="w-5 h-5" aria-hidden="true" />,
   },
 ];
 
@@ -89,13 +87,11 @@ export const MenuSheet = ({
   active,
   onClose,
   onGo,
-  onTerminal,
 }: {
   state: SheetState;
   active: string;
   onClose: () => void;
   onGo: (id: string) => void;
-  onTerminal: () => void;
 }) => {
   const sheet = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -126,7 +122,7 @@ export const MenuSheet = ({
         aria-label="Site menu"
         // Clipped so the falling letters leave through the sheet's bottom edge; at rest nothing
         // reaches it (the padding is far larger than any descender)
-        className="menu-sheet fixed z-[61] top-3 right-3 bottom-3 w-[min(720px,calc(100vw-24px))] rounded-[28px] bg-stone text-night overflow-hidden flex flex-col p-7 md:p-12 origin-top-right"
+        className="menu-sheet fixed z-[61] top-3 right-3 bottom-3 w-[min(720px,calc(100vw-24px))] rounded-[28px] bg-stone text-night overflow-y-auto overflow-x-hidden flex flex-col p-6 md:p-10 origin-top-right"
       >
         <div className="flex justify-end">
           <button
@@ -144,7 +140,7 @@ export const MenuSheet = ({
           </button>
         </div>
 
-        <nav aria-label="Menu" className="flex-1 flex flex-col justify-center py-6">
+        <nav aria-label="Menu" className="flex-1 flex flex-col justify-center py-3 md:py-5">
           <ul>
             {NAV_ITEMS.map((item, i) => (
               <li key={item.id}>
@@ -152,7 +148,7 @@ export const MenuSheet = ({
                   type="button"
                   onClick={() => onGo(item.id)}
                   aria-current={active === item.id ? "location" : undefined}
-                  className="hop flex items-center gap-4 py-1 t-heading text-[clamp(52px,9vw,104px)] leading-[1] text-night"
+                  className="hop flex items-center gap-4 py-1 t-heading text-[clamp(40px,min(8.5vw,9.5vh),96px)] leading-[1] text-night"
                 >
                   <Letters text={item.label} seed={10 + i} />
                   {active === item.id && (
@@ -164,7 +160,7 @@ export const MenuSheet = ({
               </li>
             ))}
           </ul>
-          <ul className="mt-8 md:mt-10 flex flex-wrap gap-x-7 gap-y-3">
+          <ul className="mt-5 md:mt-8 flex flex-wrap gap-x-7 gap-y-3">
             {MORE.map((item, i) => (
               <li key={item.id}>
                 <button type="button" onClick={() => onGo(item.id)} className={small}>
@@ -176,11 +172,6 @@ export const MenuSheet = ({
               <ExternalLink href={resumeHref} className={small}>
                 <Letters text="Résumé" seed={40} />
               </ExternalLink>
-            </li>
-            <li>
-              <button type="button" onClick={onTerminal} className={small}>
-                <Letters text="Terminal" seed={41} />
-              </button>
             </li>
           </ul>
         </nav>
@@ -196,7 +187,11 @@ export const MenuSheet = ({
                   <ExternalLink
                     href={p.href}
                     aria-label={p.label}
-                    className="grid place-items-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-night text-snow hover:bg-emerald-500 hover:text-night transition-colors duration-fast"
+                    className={`grid place-items-center w-12 h-12 md:w-14 md:h-14 rounded-full transition-colors duration-fast ${
+                      p.highlight
+                        ? "bg-emerald-500 text-night hover:bg-night hover:text-snow"
+                        : "bg-night text-snow hover:bg-emerald-500 hover:text-night"
+                    }`}
                   >
                     {p.icon}
                   </ExternalLink>

@@ -7,8 +7,6 @@ import { clamp01, pad2 } from "@/lib/format";
 import { phase } from "@/lib/phase";
 import { isTouchFirst, onLayoutResize } from "@/lib/viewport";
 
-const base = import.meta.env.BASE_URL;
-
 /* ------------------------------------------------------------------ */
 /* Shipping since 2021                                                 */
 /* ------------------------------------------------------------------ */
@@ -70,7 +68,7 @@ const ShippingWords = ({ refFn }: { refFn: (el: HTMLDivElement | null) => void }
     className="absolute inset-x-0 top-0 flex flex-col items-center gap-[3vh] font-display uppercase leading-[0.9] tracking-[-0.01em]"
     style={{ fontWeight: 700 }}
   >
-    <span className="block text-snow text-[min(25vw,25vh)] md:text-[min(17.6vw,25vh)]">Shipping</span>
+    <span className="block text-snow text-[min(25vw,25vh)] md:text-[min(17.6vw,25vh)]">Creating</span>
     <span className="block text-snow text-[min(41vw,41vh)] md:text-[min(29vw,41vh)]">since</span>
     <span className="block text-emerald-400 text-[min(49vw,62vh)] md:text-[min(34.3vw,62vh)]">2021</span>
   </div>
@@ -316,7 +314,7 @@ export const ShippingSince = () => {
 
   return (
     <div ref={ref} data-reveal-skip data-glass-off className="relative h-[300vh]">
-      <p className="sr-only">Shipping since 2021</p>
+      <p className="sr-only">Creating since 2021</p>
       <div ref={stage} aria-hidden="true" className="sticky top-0 h-screen overflow-hidden bg-night">
         {/* The tunnel's lines, all running to the sun */}
         <svg ref={rays_} className="absolute left-0 top-0 w-full will-change-transform">
@@ -511,8 +509,8 @@ export const PlatformZoom = () => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const camera = useTransform(p, cameraAt);
-  const fis = useTransform(p, (v) => 1 - phase(yearAt(v), 2025.6, 2026));
-  const cognizant = useTransform(fis, (o) => 1 - o);
+  const earlyPhase = useTransform(p, (v) => 1 - phase(yearAt(v), 2025.6, 2026));
+  const currentPhase = useTransform(earlyPhase, (o) => 1 - o);
   const award = useTransform(p, (v) => phase(yearAt(v), 2023.6, 2024) * (1 - phase(yearAt(v), 2025.6, 2026)));
   const finale = useTransform(camera, (z) => clamp01((z - 3.4) / 0.5));
   // In the last stretch a line drops out of the employers' column to the foot of the screen; the
@@ -523,34 +521,33 @@ export const PlatformZoom = () => {
     <div ref={ref} data-reveal-skip data-glass-off className="relative h-[560vh]">
       {/* Clipped to the screen, like the site's other pinned scenes: the outer levels are far larger than it */}
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Level 4: the employers round the platform, and the year */}
+        {/* Level 4: five years across content, marketing & real estate */}
         <Level index={4} camera={camera}>
-          {/* The platform, held in the middle while everything round it changes */}
           <motion.div
             style={{ opacity: finale }}
             className="absolute left-[33.3%] right-[33.3%] top-[33.3%] bottom-[33.3%] rounded-2xl border border-emerald-400/50 shadow-[0_0_80px_hsl(var(--accent-500)/0.18)]"
           >
             <p className="absolute left-1/2 -translate-x-1/2 top-full mt-4 t-figure text-[13px] uppercase tracking-[0.16em] text-emerald-300 whitespace-nowrap">
-              Same platform · 2021 → today
+              Content · Marketing · Real Estate · 2021 → today
             </p>
           </motion.div>
         </Level>
 
-        {/* Level 3: the platform, across two countries */}
+        {/* Level 3: Gurugram & NCR */}
         <Level index={3} camera={camera}>
           <div className="absolute left-[22%] right-[22%] top-[20%] bottom-[20%] rounded-[2rem] border border-emerald-400/55 bg-[radial-gradient(60%_60%_at_50%_45%,hsl(var(--accent-500)/0.08),transparent_70%)]" />
           <p className="absolute left-1/2 -translate-x-1/2 top-[22.5%] t-heading text-[clamp(1rem,2.4vw,2.25rem)] text-snow whitespace-nowrap">
-            First Citizens Bank platform
+            Gurugram &amp; Digital Growth
           </p>
           <span className="absolute left-1/2 -translate-x-1/2 top-[9%] md:left-auto md:translate-x-0 md:right-[79%] md:top-1/2 md:-translate-y-1/2 md:mr-4 rounded-pill border border-snow/30 bg-night px-4 py-2 text-[clamp(0.875rem,1.3vw,1.15rem)] text-snow whitespace-nowrap">
-            Trinidad and Tobago
+            Brand Campaigns
           </span>
           <span className="absolute left-1/2 -translate-x-1/2 top-[84%] md:translate-x-0 md:left-[79%] md:top-1/2 md:-translate-y-1/2 md:ml-4 rounded-pill border border-snow/30 bg-night px-4 py-2 text-[clamp(0.875rem,1.3vw,1.15rem)] text-snow whitespace-nowrap">
-            Barbados
+            Real Estate Advisory
           </span>
         </Level>
 
-        {/* Level 2: the three channels the estate serves */}
+        {/* Level 2: the three pillars */}
         <Level index={2} camera={camera}>
           <svg
             aria-hidden="true"
@@ -582,14 +579,14 @@ export const PlatformZoom = () => {
           <div className="absolute left-[33.3%] right-[33.3%] top-[33.3%] bottom-[33.3%] rounded-2xl border border-dashed border-snow/35" />
           {[
             [
-              "Retail Internet Banking",
+              "Content Creation",
               "left-1/2 -translate-x-1/2 top-[7%] w-[70%] md:translate-x-0 md:left-[2%] md:top-1/2 md:-translate-y-1/2 md:w-[14%]",
             ],
             [
-              "Corporate Internet Banking",
+              "Digital Marketing",
               "left-1/2 -translate-x-1/2 top-[69%] w-[70%] md:translate-x-0 md:left-auto md:right-[2%] md:top-1/2 md:-translate-y-1/2 md:w-[14%]",
             ],
-            ["Mobile Banking", "left-1/2 -translate-x-1/2 top-[77%] md:top-[80%] w-[50%] md:w-[20%]"],
+            ["Real Estate Consulting", "left-1/2 -translate-x-1/2 top-[77%] md:top-[80%] w-[56%] md:w-[22%]"],
           ].map(([label, pos]) => (
             <p
               key={label}
@@ -600,7 +597,7 @@ export const PlatformZoom = () => {
           ))}
         </Level>
 
-        {/* Level 1: one of 30+ services */}
+        {/* Level 1: content & campaign ecosystem */}
         <Level index={1} camera={camera}>
           {[
             [TILES_WIDE, "hidden md:block"],
@@ -613,7 +610,6 @@ export const PlatformZoom = () => {
                 className={`absolute rounded-lg border border-snow/[0.22] bg-night ${show}`}
                 style={box}
               >
-                {/* A sketch of a service: a status light and two lines of readout */}
                 <span className="absolute left-[10%] top-[12%] w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
                 <span className="absolute left-[10%] bottom-[24%] w-[55%] h-[3px] rounded-full bg-snow/20" />
                 <span className="absolute left-[10%] bottom-[14%] w-[35%] h-[3px] rounded-full bg-snow/[0.12]" />
@@ -622,54 +618,34 @@ export const PlatformZoom = () => {
           )}
         </Level>
 
-        {/* Level 0: the service the camera starts on */}
+        {/* Level 0: the core craft */}
         <Level index={0} camera={camera}>
           <div className="absolute left-[7%] right-[7%] top-[12%] bottom-[26%] md:bottom-[25%] rounded-[2rem] border border-emerald-400/60 bg-[radial-gradient(70%_70%_at_50%_40%,hsl(var(--accent-500)/0.22),hsl(var(--night))_70%)] flex flex-col items-center justify-center text-center px-[6%]">
-            <p className="t-label">One service I own</p>
-            <p className="mt-6 t-statement text-[clamp(3rem,10vw,10rem)] leading-[0.9]">Card on File</p>
+            <p className="t-label">Where it starts</p>
+            <p className="mt-6 t-statement text-[clamp(3rem,10vw,10rem)] leading-[0.9]">Storytelling</p>
             <p className="mt-6 t-body text-snow/70 text-[clamp(0.9rem,1.5vw,1.25rem)] max-w-2xl">
-              Visa and Mastercard network tokenization, issuer side. Primary owner, taken to production in 3 months.
+              Engaging content and digital campaigns built to earn attention, build trust, and convert real demand.
             </p>
           </div>
         </Level>
 
-        {/* The year and employers, and the closing words: drawn over the zoom at their own size, so
-            they never show enlarged and cut off at the screen's edges while the camera pulls back */}
+        {/* The year and focus, drawn over the zoom */}
         <motion.div style={{ opacity: finale }} className="absolute inset-0">
-          {/* On wide screens this column lines up with the roles below, so its line meets their rail */}
           <div className="absolute inset-x-6 md:inset-x-auto md:left-[5%] lg:left-[calc(max((100%_-_1400px)_/_2,0px)_+_3rem)] md:w-[27%] top-[9%] md:top-[18%]">
             <RollingYear progress={p} />
-            <div className="relative mt-4 h-10 md:h-12">
-              <motion.img
-                style={{ opacity: fis }}
-                src={`${base}images/fis-logo-white.png`}
-                alt="FIS Global"
-                width={422}
-                height={178}
-                className="absolute left-0 top-0 h-full w-auto"
-              />
-              <motion.img
-                style={{ opacity: cognizant }}
-                src={`${base}images/cognizant-logo-white.png`}
-                alt="Cognizant"
-                width={416}
-                height={84}
-                className="absolute left-0 top-1/2 -translate-y-1/2 h-[70%] w-auto"
-              />
-            </div>
-            <div className="relative mt-3 min-h-[3.5em] t-body text-[15px] md:text-[17px] text-snow/75">
-              <motion.p style={{ opacity: fis }} className="absolute inset-0">
-                Software Engineer → Senior Software Engineer
+            <div className="relative mt-4 min-h-[3.5em] t-body text-[15px] md:text-[17px] text-snow/75">
+              <motion.p style={{ opacity: earlyPhase }} className="absolute inset-0">
+                Digital Marketing · Content Creation
               </motion.p>
-              <motion.p style={{ opacity: cognizant }} className="absolute inset-0">
-                Software Engineer, same platform, same team
+              <motion.p style={{ opacity: currentPhase }} className="absolute inset-0">
+                Content Creator · Digital Marketing · Real Estate Consultant
               </motion.p>
             </div>
             <motion.p
               style={{ opacity: award }}
               className="mt-3 inline-flex items-center gap-2 rounded-pill border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-[13px] text-emerald-300"
             >
-              <Award className="w-3.5 h-3.5" aria-hidden="true" /> Above and Beyond Award · Q1 2024
+              <Award className="w-3.5 h-3.5" aria-hidden="true" /> Gurugram · Five Years of Online Impact
             </motion.p>
             <motion.span
               aria-hidden="true"
@@ -678,33 +654,32 @@ export const PlatformZoom = () => {
             />
           </div>
           <div className="absolute inset-x-6 md:inset-x-auto md:right-[5%] md:w-[27%] bottom-[4%] md:bottom-auto md:top-[18%]">
-            {/* On phones the platform's own label sits right above this; the count would crowd it */}
             <div className="hidden md:block mb-3">
               <Step index={VIEWS - 1} />
             </div>
             <h2 className="t-statement text-4xl md:text-5xl lg:text-6xl">
               Five years,
               <br />
-              one platform.
+              making an impact.
             </h2>
             <p className="mt-4 md:mt-5 t-body text-[14px] md:text-[17px] text-snow/75">
-              Hired at FIS Global, recognised with an individual award, promoted to Senior Software Engineer, then{" "}
-              <span className="text-snow">moved with the same platform and team to Cognizant</span>.
+              Creating engaging content, scaling digital marketing funnels, and{" "}
+              <span className="text-snow">advising buyers across Gurugram real estate</span>.
             </p>
           </div>
         </motion.div>
 
         <Caption index={0} camera={camera}>
-          Card on File · one service I own
+          Storytelling · earning attention first
         </Caption>
         <Caption index={1} camera={camera}>
-          One of 30+ Spring Boot microservices
+          Reels, campaigns &amp; creative testing
         </Caption>
         <Caption index={2} camera={camera}>
-          Behind three banking channels
+          Content, Digital Marketing &amp; Real Estate
         </Caption>
         <Caption index={3} camera={camera}>
-          One platform, two countries
+          Gurugram growth &amp; buyer advisory
         </Caption>
       </div>
     </div>

@@ -1,7 +1,7 @@
-/** The two portraits under public/images, each shipped as WebP with a JPEG fallback */
+/** The two portraits under public/images, both shipped as PNG */
 const SOURCES = {
-  default: { name: "portrait", width: 593, height: 640 },
-  belief: { name: "portrait-belief", width: 1024, height: 1536 },
+  default: { name: "portrait", width: 2048, height: 2048 },
+  belief: { name: "portrait-belief", width: 1792, height: 2390 },
 } as const;
 
 interface PortraitProps {
@@ -15,19 +15,10 @@ interface PortraitProps {
 /** Lazy-loaded portrait photo */
 export const Portrait = ({ variant = "default", alt = "", className, pictureClassName }: PortraitProps) => {
   const { name, width, height } = SOURCES[variant];
-  const base = `${import.meta.env.BASE_URL}images/${name}`;
+  const src = `${import.meta.env.BASE_URL}images/${name}.png`;
   return (
     <picture className={pictureClassName}>
-      <source srcSet={`${base}.webp`} type="image/webp" />
-      <img
-        src={`${base}.jpg`}
-        alt={alt}
-        width={width}
-        height={height}
-        loading="lazy"
-        decoding="async"
-        className={className}
-      />
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={className} />
     </picture>
   );
 };

@@ -7,7 +7,10 @@ import ScrambleNumber from "@/components/ui/ScrambleNumber";
 import { ExternalLink, HoverArrow } from "@/components/ui/ExternalLink";
 import { setMotionOff, useMotionOff } from "@/lib/motionPreference";
 
-const LINKS = [...SOCIALS, { label: "Résumé", href: `${import.meta.env.BASE_URL}${PROFILE.resume}` }];
+const LINKS: readonly { label: string; href: string; highlight?: boolean }[] = [
+  ...SOCIALS,
+  { label: "Résumé", href: `${import.meta.env.BASE_URL}${PROFILE.resume}` },
+];
 
 const kbd =
   "inline-flex h-6 min-w-6 items-center justify-center rounded-sm border border-line px-1.5 font-mono text-[13px] leading-none text-snow/80";
@@ -45,7 +48,11 @@ const Footer = () => {
               <li key={l.label}>
                 <ExternalLink
                   href={l.href}
-                  className="group inline-flex items-center gap-1 py-3 -my-3 text-[13px] font-medium uppercase tracking-[0.03em] text-snow/70 hover:text-snow transition-colors duration-fast"
+                  className={
+                    l.highlight
+                      ? "group inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-3 py-1 text-[13px] font-semibold uppercase tracking-[0.03em] text-emerald-300 hover:bg-emerald-400 hover:text-night transition-colors duration-fast"
+                      : "group inline-flex items-center gap-1 py-3 -my-3 text-[13px] font-medium uppercase tracking-[0.03em] text-snow/70 hover:text-snow transition-colors duration-fast"
+                  }
                 >
                   {l.label}
                   {/* An SVG, not the ↗ character: iOS draws that as a blue emoji */}
@@ -70,8 +77,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 t-figure text-xs text-muted">
             {mod && (
               <p className="hidden lg:flex items-center gap-2">
-                <kbd className={kbd}>{mod} K</kbd> quick menu <span className="opacity-40">·</span>{" "}
-                <kbd className={kbd}>`</kbd> terminal
+                <kbd className={kbd}>{mod} K</kbd> quick menu
               </p>
             )}
             <button

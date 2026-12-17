@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Command } from "cmdk";
-import { Home, Briefcase, Mail, Code, User, Terminal, FileDown, GitBranch } from "lucide-react";
-import { openTerminal } from "@/lib/shortcuts";
+import { Home, Briefcase, Mail, Code, User, FileDown, GitBranch, Youtube, Instagram } from "lucide-react";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { PROFILE } from "@/data/profile";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -39,10 +38,12 @@ export default function CommandMenuPanel({ runCommand, onClose }: CommandMenuPan
 
   const sections: { id: string; label: string; icon: typeof Home }[] = [
     { id: "top", label: "Home", icon: Home },
+    { id: "youtube", label: "YouTube", icon: Youtube },
+    { id: "instagram", label: "Instagram", icon: Instagram },
     { id: "about", label: "About", icon: User },
     { id: "work", label: "Work", icon: Code },
     { id: "experience", label: "Experience", icon: Briefcase },
-    { id: "open-source", label: "Open source", icon: GitBranch },
+    { id: "open-source", label: "Insights", icon: GitBranch },
     { id: "contact", label: "Contact", icon: Mail },
   ];
 
@@ -81,12 +82,6 @@ export default function CommandMenuPanel({ runCommand, onClose }: CommandMenuPan
             <Command.Group heading="Actions" className={groupClass}>
               <Command.Item value="Download résumé resume" onSelect={downloadResume} className={itemClass}>
                 <FileDown className="h-4 w-4 text-muted" aria-hidden="true" /> Download résumé
-              </Command.Item>
-              <Command.Item value="Open terminal" onSelect={() => runCommand(openTerminal)} className={itemClass}>
-                <Terminal className="h-4 w-4 text-muted" aria-hidden="true" /> Open terminal
-                <kbd className="ml-auto inline-flex h-6 min-w-6 items-center justify-center rounded-sm border border-line px-1.5 font-mono text-snow/80">
-                  <span className="text-lg leading-none translate-y-[3px]">`</span>
-                </kbd>
               </Command.Item>
             </Command.Group>
           </Command.List>

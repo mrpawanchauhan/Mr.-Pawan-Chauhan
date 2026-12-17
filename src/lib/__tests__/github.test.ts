@@ -11,7 +11,7 @@ const mockRepo = {
   id: 1,
   name: "test-repo",
   description: "A test repository",
-  html_url: "https://github.com/achyuthkp27/test-repo",
+  html_url: "https://github.com/pawanchauhan/test-repo",
   homepage: "",
   stargazers_count: 5,
   forks_count: 2,
@@ -43,27 +43,26 @@ describe("fetchLatestRepositories", () => {
 
     expect(repos).toEqual([mockRepo]);
     const url = new URL(String(fetchSpy.mock.calls[0][0]));
-    expect(url.pathname).toBe("/users/achyuthkp27/repos");
+    expect(url.pathname).toBe("/users/pawanchauhan/repos");
     expect(url.searchParams.get("sort")).toBe("updated");
     expect(url.searchParams.get("per_page")).toBe("100");
   });
 
-  it("puts the featured repos first in their given order and hides the profile repo", async () => {
+  it("hides the profile repo and keeps public showcase items", async () => {
     const make = (name: string, updated_at: string) => ({ ...mockRepo, name, updated_at });
     mockFetch(
       async () =>
         json([
-          make("achyuthkp27", "2026-09-23T00:00:00Z"),
+          make("pawanchauhan", "2026-09-23T00:00:00Z"),
           make("Portfolio", "2026-09-22T00:00:00Z"),
-          make("forge-fit", "2026-05-13T00:00:00Z"),
-          make("VoxOs", "2026-09-21T00:00:00Z"),
+          make("campaigns", "2026-05-13T00:00:00Z"),
         ]),
       async () => json({ repos: [] }),
     );
 
     const repos = await fetchLatestRepositories(10);
 
-    expect(repos.map((r) => r.name)).toEqual(["VoxOs", "forge-fit", "Portfolio"]);
+    expect(repos.map((r) => r.name)).toEqual(["Portfolio", "campaigns"]);
   });
 
   it("leaves forks out, matching what the build-time snapshot keeps", async () => {
